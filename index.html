@@ -939,7 +939,7 @@
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-slate-900 text-white text-xs font-bold shadow-2xl border border-amber-400">
   </div>
 
-  <script src="assets/data.js?v=20261126_16"></script>
+  <script src="assets/data.js?v=20261130_01"></script>
   <script>
     let currentLocale = localStorage.getItem('kroyal_locale') || 'ko';
     let selectedPkgId = 'busan';
@@ -1408,7 +1408,7 @@
             </div>
             <div class="font-bold text-sm text-[#0f2544]">${hName}</div>
             <div class="text-[11px] text-slate-500 mt-1">${trData(h.feature, currentLocale)} · ${h.breakfast ? tx('breakfastInc', currentLocale) : tx('breakfastExc', currentLocale)}</div>
-            <a href="${h.extUrl}" target="_blank" onclick="event.stopPropagation()" class="inline-block mt-2 text-[11px] text-sky-700 font-bold hover:underline">${tx('hotelDetail', currentLocale)}</a>
+            <button type="button" onclick="event.stopPropagation(); openHotelDetailModal('${pkg.id}', '${h.id}');" class="inline-block mt-2 text-[11px] text-sky-700 font-bold hover:underline">${tx('hotelDetail', currentLocale)}</button>
           </div>
         `;
       }).join('');
@@ -2079,7 +2079,110 @@
         renderAllSections();
       }
     });
+
+    const HOTEL_MODAL_I18N = {
+      loc: { ko: '위치 / 주소', en: 'Location / Address', vi: 'Vị trí / Địa chỉ', ja: '所在地 / アクセス', zh: '位置 / 地址', th: 'ที่ตั้ง / ที่อยู่', mn: 'Байршил / Хаяг', ru: 'Адрес / Расположение', tl: 'Lokasyon / Address' },
+      check: { ko: '체크인 / 체크아웃', en: 'Check-in / Check-out', vi: 'Nhận / Trả phòng', ja: 'チェックイン / アウト', zh: '入住 / 退房时间', th: 'เช็คอิน / เช็คเอาท์', mn: 'Орох / Гарах цаг', ru: 'Заезд / Выезд', tl: 'Check-in / Check-out' },
+      rooms: { ko: '객실 타입', en: 'Room Types', vi: 'Loại phòng', ja: '客室タイプ', zh: '房型选择', th: 'ประเภทห้องพัก', mn: 'Өрөөний төрөл', ru: 'Типы номеров', tl: 'Mga Uri ng Kwarto' },
+      feat: { ko: '핵심 특징', en: 'Highlights', vi: 'Điểm nổi bật', ja: 'おすすめポイント', zh: '酒店亮点', th: 'จุดเด่น', mn: 'Онцлог давуу тал', ru: 'Особенности', tl: 'Mga Tampok' },
+      fac: { ko: '주요 부대시설 & 서비스', en: 'Facilities & Services', vi: 'Tiện ích & Dịch vụ', ja: '主な施設・サービス', zh: '主要设施与服务', th: 'สิ่งอำนวยความสะดวก', mn: 'Нэмэлт үйлчилгээ', ru: 'Удобства и сервис', tl: 'Mga Pasilidad' },
+      selectBtn: { ko: '✅ 이 호텔 선택하기', en: '✅ Select This Hotel', vi: '✅ Chọn Khách Sạn Này', ja: '✅ このホテルを選択', zh: '✅ 选择此酒店', th: '✅ เลือกโรงแรมนี้', mn: '✅ Энэ буудлыг сонгох', ru: '✅ Выбрать этот отель', tl: '✅ Piliin ang Hotel na Ito' },
+      officialBtn: { ko: '🌐 공식 홈페이지 ↗', en: '🌐 Official Website ↗', vi: '🌐 Trang web chính thức ↗', ja: '🌐 公式サイト ↗', zh: '🌐 官方网站 ↗', th: '🌐 เว็บไซต์ทางการ ↗', mn: '🌐 Албан ёсны вэбсайт ↗', ru: '🌐 Официальный сайт ↗', tl: '🌐 Opisyal na Website ↗' },
+      closeBtn: { ko: '닫기', en: 'Close', vi: 'Đóng', ja: '閉じる', zh: '关闭', th: 'ปิด', mn: 'Хаах', ru: 'Закрыть', tl: 'Isara' }
+    };
+
+    let modalTargetHotelId = null;
+    function openHotelDetailModal(pkgId, hotelId) {
+      const db = TourStore.getDb();
+      const pkg = db.regionalPackages.find(p => p.id === pkgId);
+      const hotel = pkg && pkg.hotels ? pkg.hotels.find(h => h.id === hotelId) : null;
+      if (!hotel) return;
+      modalTargetHotelId = hotelId;
+      const info = getHotelDetailInfo(hotelId, currentLocale);
+      const hm = (k) => (HOTEL_MODAL_I18N[k] && (HOTEL_MODAL_I18N[k][currentLocale] || HOTEL_MODAL_I18N[k].en)) || k;
+
+      document.getElementById('hmGrade').innerText = trData(hotel.grade, currentLocale);
+      document.getElementById('hmName').innerText = hotel.name[currentLocale] || hotel.name.en || hotel.name.ko;
+      document.getElementById('hmPrice').innerText = `${formatCurrency(hotel.pricePerNightKrw, currentLocale)} / ${tx('perNight', currentLocale)}`;
+      document.getElementById('hmBreakfast').innerText = hotel.breakfast ? tx('breakfastInc', currentLocale) : tx('breakfastExc', currentLocale);
+      document.getElementById('hmLocLabel').innerText = hm('loc');
+      document.getElementById('hmLocVal').innerText = info.location;
+      document.getElementById('hmCheckLabel').innerText = hm('check');
+      document.getElementById('hmCheckVal').innerText = info.checkInOut;
+      document.getElementById('hmRoomLabel').innerText = hm('rooms');
+      document.getElementById('hmRoomVal').innerText = info.rooms;
+      document.getElementById('hmFeatLabel').innerText = hm('feat');
+      document.getElementById('hmFeatVal').innerText = trData(hotel.feature, currentLocale);
+      document.getElementById('hmFacLabel').innerText = hm('fac');
+      document.getElementById('hmFacList').innerHTML = info.amenities.map(a => `<span class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-bold">✓ ${a}</span>`).join('');
+      document.getElementById('hmSelectBtn').innerText = hm('selectBtn');
+      document.getElementById('hmOfficialLink').innerText = hm('officialBtn');
+      document.getElementById('hmOfficialLink').href = hotel.extUrl || '#';
+      document.getElementById('hmCloseTextBtn').innerText = hm('closeBtn');
+
+      document.getElementById('hotelDetailModal').classList.remove('hidden');
+    }
+
+    function closeHotelDetailModal() {
+      document.getElementById('hotelDetailModal').classList.add('hidden');
+    }
+
+    function selectHotelFromModal() {
+      if (modalTargetHotelId) {
+        selectedHotelId = modalTargetHotelId;
+        selectPkgDuration(selectedPkgDur);
+      }
+      closeHotelDetailModal();
+    }
   </script>
+
+  <!-- 호텔 상세 정보 모달 -->
+  <div id="hotelDetailModal" onclick="if(event.target===this) closeHotelDetailModal()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0f2544] to-[#0d9488] text-white p-5 flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="hmGrade" class="px-2 py-0.5 rounded bg-amber-300 text-slate-900 text-[11px] font-black"></span>
+            <span id="hmBreakfast" class="px-2 py-0.5 rounded bg-white/20 text-white text-[11px] font-bold"></span>
+          </div>
+          <h3 id="hmName" class="text-lg font-black leading-snug"></h3>
+          <div id="hmPrice" class="text-sm font-bold text-amber-300 mt-1"></div>
+        </div>
+        <button type="button" onclick="closeHotelDetailModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs text-slate-700">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="hmLocLabel" class="font-bold text-[#0f2544] mb-0.5"></div>
+          <div id="hmLocVal" class="text-slate-600"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div id="hmCheckLabel" class="font-bold text-[#0f2544] mb-0.5"></div>
+            <div id="hmCheckVal" class="text-slate-600 font-semibold"></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div id="hmRoomLabel" class="font-bold text-[#0f2544] mb-0.5"></div>
+            <div id="hmRoomVal" class="text-slate-600 font-semibold"></div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200">
+          <div id="hmFeatLabel" class="font-bold text-amber-900 mb-0.5"></div>
+          <div id="hmFeatVal" class="text-slate-700"></div>
+        </div>
+        <div>
+          <div id="hmFacLabel" class="font-bold text-[#0f2544] mb-2"></div>
+          <div id="hmFacList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <a id="hmOfficialLink" href="#" target="_blank" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700"></a>
+        <div class="flex items-center gap-2">
+          <button id="hmCloseTextBtn" type="button" onclick="closeHotelDetailModal()" class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-700"></button>
+          <button id="hmSelectBtn" type="button" onclick="selectHotelFromModal()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-black text-white"></button>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>

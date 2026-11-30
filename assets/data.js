@@ -1,7 +1,7 @@
 /**
  * K-Royal Inbound Tour — 통합 다국어(i18n) · 양방향 번역 · 알림 어댑터 · 로컬 DB 코어
  */
-const DB_STORAGE_KEY = 'K_ROYAL_TOUR_DB_V14';
+const DB_STORAGE_KEY = 'K_ROYAL_TOUR_DB_V15';
 const EXCHANGE_RATE_KRW_PER_USD = 1380;
 
 const LANGUAGE_CATALOG = [
@@ -1313,6 +1313,10 @@ const DYNAMIC_DICT = {
     ['전 객실 오션 테라스 & 야외 온수풀', 'All-Room Ocean Terrace & Heated Outdoor Pool'],
     ['상무지구 중심 & 스마트 레지던스', 'Sangmu District Center & Smart Residence'],
     ['임진각·헤이리 마을 차량 15분 거리', '15 min drive to Imjingak & Heyri Art Village'],
+    ['보문호수 전면 뷰 & 사계절 인피니티풀', 'Bomun Lake Panoramic View & All-Season Infinity Pool'],
+    ['전 객실 바다 전망 & 인피니티 사우나', 'All-Room Ocean View & Infinity Sauna'],
+    ['국립아시아문화전당 도보 2분 & 루프탑 라운지', '2 min walk to ACC & Rooftop Lounge'],
+    ['파주 출판도시 문화스테이 & 지혜의 숲 인접', 'Paju Book City Cultural Stay near Forest of Wisdom'],
     ['리무진/렌터카', 'Limousine / Rental Car'], ['결제/취소', 'Payment & Cancellation'], ['입국/비자', 'Entry & Visa'], ['멀티 공항', 'Multi-Airport'], ['리무진버스', 'Limousine Bus'], ['숙박/호텔', 'Hotels & Stays'], ['관광지/입장권', 'Attractions & Tickets'], ['식사/할랄·채식', 'Meals / Halal & Vegan'], ['결제/통화', 'Payment & Currency'], ['통신/유심', 'SIM & Wi-Fi'], ['비상/안전', 'Emergency & Safety']
   ],
   vi: [
@@ -1365,6 +1369,10 @@ const DYNAMIC_DICT = {
     ['전 객실 오션 테라스 & 야외 온수풀', 'Ban công hướng biển & Hồ bơi nước ấm ngoài trời'],
     ['상무지구 중심 & 스마트 레지던스', 'Trung tâm khu Sangmu & Căn hộ thông minh'],
     ['임진각·헤이리 마을 차량 15분 거리', 'Cách Công viên Imjingak & Làng Heyri 15 phút xe'],
+    ['보문호수 전면 뷰 & 사계절 인피니티풀', 'View toàn cảnh hồ Bomun & Hồ bơi vô cực 4 mùa'],
+    ['전 객실 바다 전망 & 인피니티 사우나', 'Tất cả phòng hướng biển & Sauna vô cực'],
+    ['국립아시아문화전당 도보 2분 & 루프탑 라운지', 'Cách ACC 2 phút đi bộ & Rooftop Lounge'],
+    ['파주 출판도시 문화스테이 & 지혜의 숲 인접', 'Lưu trú văn hóa tại Thành phố Sách Paju'],
     ['김해공항 픽업', 'Đón sân bay Gimhae'], ['인천공항 픽업', 'Đón sân bay Incheon'], ['공항 픽업', 'Đón sân bay'], ['공항/KTX 샌딩', 'Tiễn sân bay/Ga KTX'], ['공항 샌딩', 'Tiễn sân bay'], ['인천공항 출국 샌딩', 'Tiễn sân bay Incheon'],
     ['감천문화마을', 'Làng văn hóa Gamcheon'], ['자갈치시장', 'Chợ hải sản Jagalchi'], ['광안리 야경', 'Cảnh đêm Gwangalli'], ['광안리 루프탑', 'Rooftop Gwangalli'], ['송도해상케이블카', 'Cáp treo biển Songdo'],
     ['해운대 블루라인파크', 'Công viên Haeundae Blueline'], ['해운대 스카이캡슐', 'Tàu trên cao Sky Capsule'], ['해동용궁사', 'Chùa Haedong Yonggungsa'], ['기장 대게 특식', 'Đặc sản Cua hoàng đế Gijang'],
@@ -1426,6 +1434,10 @@ const DYNAMIC_DICT = {
     ['전 객실 오션 테라스 & 야외 온수풀', '全海景露台客房 & 户外恒温泳池'],
     ['상무지구 중심 & 스마트 레지던스', '尚武地区中心 & 智能公寓酒店'],
     ['임진각·헤이리 마을 차량 15분 거리', '距临津阁·坡州艺术村车程15分钟'],
+    ['보문호수 전면 뷰 & 사계절 인피니티풀', '普门湖全景视野 & 四季恒温无边泳池'],
+    ['전 객실 바다 전망 & 인피니티 사우나', '全客房海景 & 无边海景桑拿'],
+    ['국립아시아문화전당 도보 2분 & 루프탑 라운지', '步行2分钟至ACC亚洲文化殿堂 & 屋顶酒廊'],
+    ['파주 출판도시 문화스테이 & 지혜의 숲 인접', '坡州出版城文化住宿 & 毗邻智慧之森'],
     ['김해공항 픽업', '金海机场接机'], ['인천공항 픽업', '仁川机场接机'], ['공항 픽업', '机场接机'], ['공항/KTX 샌딩', '机场/KTX送机'], ['공항 샌딩', '机场送机'], ['인천공항 출국 샌딩', '仁川机场送机'],
     ['감천문화마을', '甘川文化村'], ['자갈치시장', '札嘎其海鲜市场'], ['광안리 야경', '广安里夜景'], ['광안리 루프탑', '广安里屋顶酒吧'], ['송도해상케이블카', '松岛海上缆车'],
     ['해운대 블루라인파크', '海云台蓝线公园'], ['해운대 스카이캡슐', '海云台天空胶囊列车'], ['해동용궁사', '海东龙宫寺'], ['기장 대게 특식', '机张帝王蟹特色餐'],
@@ -1485,6 +1497,10 @@ const DYNAMIC_DICT = {
     ['전 객실 오션 테라스 & 야외 온수풀', 'Терраса с видом на море и тёплый бассейн'],
     ['상무지구 중심 & 스마트 레지던스', 'Центр района Санму и смарт-резиденция'],
     ['임진각·헤이리 마을 차량 15분 거리', '15 мин на авто до Имджингака и арт-деревни Хейри'],
+    ['보문호수 전면 뷰 & 사계절 인피니티풀', 'Панорамный вид на озеро Бомун и круглогодичный инфинити-бассейн'],
+    ['전 객실 바다 전망 & 인피니티 사우나', 'Вид на море из всех номеров и инфинити-сауна'],
+    ['국립아시아문화전당 도보 2분 & 루프탑 라운지', '2 мин пешком до центра ACC и руфтоп-лаунж'],
+    ['파주 출판도시 문화스테이 & 지혜의 숲 인접', 'Культурный отель в Книжном городе Пхаджу'],
     ['김해공항 픽업', 'Встреча в аэропорту Кимхэ'], ['인천공항 픽업', 'Встреча в аэропорту Инчхон'], ['공항 픽업', 'Трансфер из аэропорта'], ['공항/KTX 샌딩', 'Трансфер в аэропорт/KTX'], ['공항 샌딩', 'Трансфер в аэропорт'], ['인천공항 출국 샌딩', 'Вылет из аэропорта Инчхон'],
     ['감천문화마을', 'Деревня Камчхон'], ['자갈치시장', 'Рыбный рынок Чагальчхи'], ['광안리 야경', 'Ночной вид Кваналли'], ['광안리 루프탑', 'Руфтоп Кваналли'], ['송도해상케이블카', 'Морская канатная дорога Сондо'],
     ['해운대 블루라인파크', 'Парк Haeundae Blueline'], ['해운대 스카이캡슐', 'Капсульный поезд Sky Capsule'], ['해동용궁사', 'Храм Хэдон Ёнгунса'], ['기장 대게 특식', 'Ужин с королевским крабом'],
@@ -1537,6 +1553,10 @@ const DYNAMIC_DICT = {
     ['전 객실 오션 테라스 & 야외 온수풀', '全室オーシャンテラス & 屋外温水プール'],
     ['상무지구 중심 & 스마트 레지던스', '尚武地区中心 & スマートレジデンス'],
     ['임진각·헤이리 마을 차량 15분 거리', '臨津閣・ヘイリ芸術村まで車で15分'],
+    ['보문호수 전면 뷰 & 사계절 인피니티풀', '普門湖パノラマビュー & 四季インフィニティプール'],
+    ['전 객실 바다 전망 & 인피니티 사우나', '全室オーシャンビュー & インフィニティサウナ'],
+    ['국립아시아문화전당 도보 2분 & 루프탑 라운지', '国立アジア文化殿堂徒歩2分 & ルーフトップラウンジ'],
+    ['파주 출판도시 문화스테이 & 지혜의 숲 인접', '坡州出版都市ステイ & 知恵の森隣接'],
     ['김해공항 픽업', '金海空港送迎'], ['인천공항 픽업', '仁川空港送迎'], ['공항/KTX 샌딩', '空港・KTXお送り'], ['공항 샌딩', '空港お送り'], ['인천공항 출국 샌딩', '仁川空港出国お送り'],
     ['감천문화마을', '甘川文化村'], ['자갈치시장', 'チャガルチ市場'], ['광안리 야경', '広安里夜景'], ['광안리 루프탑', '広安里ルーフトップ'], ['송도해상케이블카', '松島海上ケーブルカー'],
     ['해운대 블루라인파크', '海雲台ブルーラインパーク'], ['해운대 스카이캡슐', '海雲台スカイカプセル'], ['해동용궁사', '海東龍宮寺'], ['기장 대게 특식', '機張ズワイガニ特選料理'],
@@ -1589,6 +1609,10 @@ const DYNAMIC_DICT = {
     ['전 객실 오션 테라스 & 야외 온수풀', 'ระเบียงวิวทะเลทุกห้อง & สระน้ำอุ่นกลางแจ้ง'],
     ['상무지구 중심 & 스마트 레지던스', 'ใจกลางย่านซังมู & สมาร์ทเรสซิเดนซ์'],
     ['임진각·헤이리 마을 차량 15분 거리', 'ขับรถ 15 นาทีถึงอิมจินกัก & หมู่บ้านเฮรี'],
+    ['보문호수 전면 뷰 & 사계절 인피니티풀', 'วิวทะเลสาบโบนมุน & สระอินฟินิตี้ตลอดปี'],
+    ['전 객실 바다 전망 & 인피니티 사우나', 'วิวทะเลทุกห้อง & ซาวน่าอินฟินิตี้'],
+    ['국립아시아문화전당 도보 2분 & 루프탑 라운지', 'เดิน 2 นาทีถึง ACC & รูฟท็อปเลานจ์'],
+    ['파주 출판도시 문화스테이 & 지혜의 숲 인접', 'ที่พักเชิงวัฒนธรรมเมืองหนังสือพาจู ใกล้ Forest of Wisdom'],
     ['김해공항 픽업', 'รับที่สนามบินกิมแฮ'], ['인천공항 픽업', 'รับที่สนามบินอินชอน'], ['공항/KTX 샌딩', 'ส่งสนามบิน/KTX'], ['공항 샌딩', 'ส่งสนามบิน'], ['인천공항 출국 샌딩', 'ส่งขาออกสนามบินอินชอน'],
     ['감천문화마을', 'หมู่บ้านวัฒนธรรมคัมชอน'], ['자갈치시장', 'ตลาดปลาจากัลชี'], ['광안리 야경', 'วิวยามค่ำคืนควังอัลลี'], ['광안리 루프탑', 'รูฟท็อปควังอัลลี'], ['송도해상케이블카', 'กระเช้าลอยฟ้าซงโด'],
     ['해운대 블루라인파크', 'Haeundae Blueline Park'], ['해운대 스카이캡슐', 'Haeundae Sky Capsule'], ['해동용궁사', 'วัดแฮดงยงกุงซา'], ['기장 대게 특식', 'มื้อพิเศษปูยักษ์คีจัง'],
@@ -1641,6 +1665,10 @@ const DYNAMIC_DICT = {
     ['전 객실 오션 테라스 & 야외 온수풀', 'Бүх өрөө далайн террастай & гадна халуун усан сан'],
     ['상무지구 중심 & 스마트 레지던스', 'Санмү дүүргийн төв & ухаалаг резиденс'],
     ['임진각·헤이리 마을 차량 15분 거리', 'Имжингак ба Хэйри урлагийн тосгоноос машинаар 15 мин'],
+    ['보문호수 전면 뷰 & 사계절 인피니티풀', 'Бомүн нуурын үзэмж ба 4 улирлын инфинити усан сан'],
+    ['전 객실 바다 전망 & 인피니티 사우나', 'Бүх өрөө далайн үзэмжтэй ба инфинити саун'],
+    ['국립아시아문화전당 도보 2분 & 루프탑 라운지', 'ACC төвөөс 2 мин алхах зай ба дээврийн лоунж'],
+    ['파주 출판도시 문화스테이 & 지혜의 숲 인접', 'Пажү Номын хотын соёлын буудал'],
     ['김해공항 픽업', 'Гимхэ нисэх буудлын тосолт'], ['인천공항 픽업', 'Инчон нисэх буудлын тосолт'], ['공항/KTX 샌딩', 'Нисэх буудал/KTX үдэлт'], ['공항 샌딩', 'Нисэх буудлын үдэлт'], ['인천공항 출국 샌딩', 'Инчон нисэх буудлаас үдэлт'],
     ['감천문화마을', 'Камчон соёлын тосгон'], ['자갈치시장', 'Жагалчи загасны зах'], ['광안리 야경', 'Гуангалли шөнийн үзэмж'], ['광안리 루프탑', 'Гуангалли дээврийн баар'], ['송도해상케이블카', 'Сунду далайн кабель тэрэг'],
     ['해운대 블루라인파크', 'Хэүндэ Блюлайн Парк'], ['해운대 스카이캡슐', 'Хэүндэ Скай Капсул'], ['해동용궁사', 'Хэдун Юнгүнса сүм'], ['기장 대게 특식', 'Кижан хаан хавчны тусгай зоог'],
@@ -1693,6 +1721,10 @@ const DYNAMIC_DICT = {
     ['전 객실 오션 테라스 & 야외 온수풀', 'All-Room Ocean Terrace & Heated Outdoor Pool'],
     ['상무지구 중심 & 스마트 레지던스', 'Sangmu District Center & Smart Residence'],
     ['임진각·헤이리 마을 차량 15분 거리', '15 min drive to Imjingak & Heyri Art Village'],
+    ['보문호수 전면 뷰 & 사계절 인피니티풀', 'Bomun Lake Panoramic View & All-Season Infinity Pool'],
+    ['전 객실 바다 전망 & 인피니티 사우나', 'All-Room Ocean View & Infinity Sauna'],
+    ['국립아시아문화전당 도보 2분 & 루프탑 라운지', '2 min walk to ACC & Rooftop Lounge'],
+    ['파주 출판도시 문화스테이 & 지혜의 숲 인접', 'Paju Book City Cultural Stay near Forest of Wisdom'],
     ['김해공항 픽업', 'Gimhae Airport Pickup'], ['인천공항 픽업', 'Incheon Airport Pickup'], ['공항/KTX 샌딩', 'Airport/KTX Drop-off'], ['공항 샌딩', 'Airport Drop-off'], ['인천공항 출국 샌딩', 'ICN Airport Departure Drop-off'],
     ['감천문화마을', 'Gamcheon Culture Village'], ['자갈치시장', 'Jagalchi Fish Market'], ['광안리 야경', 'Gwangalli Night View'], ['광안리 루프탑', 'Gwangalli Rooftop'], ['송도해상케이블카', 'Songdo Marine Cable Car'],
     ['해운대 블루라인파크', 'Haeundae Blueline Park'], ['해운대 스카이캡슐', 'Haeundae Sky Capsule'], ['해동용궁사', 'Haedong Yonggungsa Temple'], ['기장 대게 특식', 'Gijang King Crab Dinner'],
@@ -1839,7 +1871,8 @@ function getInitialDb() {
         hotels: [
           { id: 'h_ad_1', name: { ko: '안동 구름에 전통리조트', en: 'Gurume Traditional Hanok Resort', vi: 'Resort Nhà Cổ Gurume Andong' }, grade: '전통 고택', pricePerNightKrw: 230000, breakfast: true, feature: '유서 깊은 고택 스테이 & 한식 정찬', extUrl: 'https://www.gurume-andong.com' },
           { id: 'h_ad_2', name: { ko: '힐튼 경주 (보문단지 5성급)', en: 'Hilton Gyeongju (5★ Bomun Lake)', vi: 'Khách sạn Hilton Gyeongju (5★)' }, grade: '5★ 특급', pricePerNightKrw: 280000, breakfast: true, feature: '보문호수 전망 & 가족형 리조트', extUrl: 'https://www.hiltongyeongju.co.kr' },
-          { id: 'h_ad_3', name: { ko: '스탠포드 호텔 안동 (4성급 리조트)', en: 'Stanford Hotel Andong (4★)', vi: 'Khách sạn Stanford Andong (4★)' }, grade: '4★ 리조트', pricePerNightKrw: 175000, breakfast: true, feature: '하회마을 인접 신축 & 낙동강 뷰', extUrl: 'https://www.stanfordandong.com' }
+          { id: 'h_ad_3', name: { ko: '스탠포드 호텔 안동 (4성급 리조트)', en: 'Stanford Hotel Andong (4★)', vi: 'Khách sạn Stanford Andong (4★)' }, grade: '4★ 리조트', pricePerNightKrw: 175000, breakfast: true, feature: '하회마을 인접 신축 & 낙동강 뷰', extUrl: 'https://www.stanfordandong.com' },
+          { id: 'h_ad_4', name: { ko: '라한셀렉트 경주 (보문단지 5성급)', en: 'Lahan Select Gyeongju (5★ Bomun)', vi: 'Lahan Select Gyeongju (5★ Bomun)' }, grade: '5★ 특급', pricePerNightKrw: 295000, breakfast: true, feature: '보문호수 전면 뷰 & 사계절 인피니티풀', extUrl: 'https://www.lahanhotels.com/gyeongju' }
         ]
       },
       {
@@ -1856,7 +1889,8 @@ function getInitialDb() {
         hotels: [
           { id: 'h_ys_1', name: { ko: '소노캄 여수 (오동도 5성급)', en: 'Sono Calm Yeosu (5★ Ocean)', vi: 'Khách sạn Sono Calm Yeosu (5★)' }, grade: '5★ 오션', pricePerNightKrw: 250000, breakfast: true, feature: '여수 밤바다 오동도 파노라마 뷰', extUrl: 'https://www.sonohotelsresorts.com' },
           { id: 'h_ys_2', name: { ko: '라마다 프라자 여수 (4성급 짚트랙)', en: 'Ramada Plaza Yeosu (4★)', vi: 'Ramada Plaza Yeosu (4★)' }, grade: '4★ 리조트', pricePerNightKrw: 160000, breakfast: true, feature: '루프탑 인피니티풀 & 해상 짚트랙', extUrl: 'https://www.ramadaplazayeosu.com' },
-          { id: 'h_ys_3', name: { ko: '유탑 마리나 호텔 & 리조트 여수', en: 'Utop Marina Hotel & Resort Yeosu', vi: 'Utop Marina Hotel & Resort Yeosu' }, grade: '4★ 오션뷰', pricePerNightKrw: 185000, breakfast: true, feature: '전 객실 오션 테라스 & 야외 온수풀', extUrl: 'https://www.utopmarina.com' }
+          { id: 'h_ys_3', name: { ko: '유탑 마리나 호텔 & 리조트 여수', en: 'Utop Marina Hotel & Resort Yeosu', vi: 'Utop Marina Hotel & Resort Yeosu' }, grade: '4★ 오션뷰', pricePerNightKrw: 185000, breakfast: true, feature: '전 객실 오션 테라스 & 야외 온수풀', extUrl: 'https://www.utopmarina.com' },
+          { id: 'h_ys_4', name: { ko: '히든베이 호텔 여수 (돌산 해안 4성급)', en: 'Hidden Bay Hotel Yeosu (4★ Oceanfront)', vi: 'Hidden Bay Hotel Yeosu (4★ Hướng biển)' }, grade: '4★ 오션뷰', pricePerNightKrw: 190000, breakfast: true, feature: '전 객실 바다 전망 & 인피니티 사우나', extUrl: 'https://www.hiddenbay.co.kr' }
         ]
       },
       {
@@ -1873,7 +1907,8 @@ function getInitialDb() {
         hotels: [
           { id: 'h_gj_1', name: { ko: '홀리데이 인 광주 (5성급)', en: 'Holiday Inn Gwangju (5★)', vi: 'Khách sạn Holiday Inn Gwangju (5★)' }, grade: '5★ 특급', pricePerNightKrw: 195000, breakfast: true, feature: '김대중컨벤션센터 인접 인터내셔널 호텔', extUrl: 'https://www.ihg.com' },
           { id: 'h_gj_2', name: { ko: '라마다 플라자 충장 (4성급)', en: 'Ramada Plaza Chungjang (4★)', vi: 'Ramada Plaza Chungjang (4★)' }, grade: '4★ 시티', pricePerNightKrw: 135000, breakfast: true, feature: 'ACC·충장로 도보 3분 최적 위치', extUrl: 'https://www.ramadagwangju.com' },
-          { id: 'h_gj_3', name: { ko: '유탑 부티크 호텔 & 레지던스 광주', en: 'Utop Boutique Hotel Gwangju', vi: 'Utop Boutique Hotel Gwangju' }, grade: '4★ 비즈니스', pricePerNightKrw: 145000, breakfast: true, feature: '상무지구 중심 & 스마트 레지던스', extUrl: 'https://www.utopboutique.com' }
+          { id: 'h_gj_3', name: { ko: '유탑 부티크 호텔 & 레지던스 광주', en: 'Utop Boutique Hotel Gwangju', vi: 'Utop Boutique Hotel Gwangju' }, grade: '4★ 비즈니스', pricePerNightKrw: 145000, breakfast: true, feature: '상무지구 중심 & 스마트 레지던스', extUrl: 'https://www.utopboutique.com' },
+          { id: 'h_gj_4', name: { ko: 'ACC 디자인 호텔 광주 (충장로 부티크)', en: 'ACC Design Hotel Gwangju (4★ Boutique)', vi: 'ACC Design Hotel Gwangju (4★ Boutique)' }, grade: '4★ 시티', pricePerNightKrw: 155000, breakfast: true, feature: '국립아시아문화전당 도보 2분 & 루프탑 라운지', extUrl: 'https://www.accdesignhotel.com' }
         ]
       },
       {
@@ -1889,7 +1924,8 @@ function getInitialDb() {
         },
         hotels: [
           { id: 'h_dmz_1', name: { ko: '소노캄 고양 (수도권 서북부 5성급)', en: 'Sono Calm Goyang (5★)', vi: 'Khách sạn Sono Calm Goyang (5★)' }, grade: '5★ 특급', pricePerNightKrw: 210000, breakfast: true, feature: 'DMZ·인천공항 30분 거리 최적 거점', extUrl: 'https://www.sonohotelsresorts.com' },
-          { id: 'h_dmz_2', name: { ko: '파주 엠스테이 호텔 (3성급 프리미엄)', en: 'M-Stay Hotel Paju', vi: 'Khách sạn M-Stay Paju' }, grade: '4★ 시티', pricePerNightKrw: 125000, breakfast: true, feature: '임진각·헤이리 마을 차량 15분 거리', extUrl: 'https://www.visitkorea.or.kr' }
+          { id: 'h_dmz_2', name: { ko: '파주 엠스테이 호텔 (3성급 프리미엄)', en: 'M-Stay Hotel Paju', vi: 'Khách sạn M-Stay Paju' }, grade: '4★ 시티', pricePerNightKrw: 125000, breakfast: true, feature: '임진각·헤이리 마을 차량 15분 거리', extUrl: 'https://www.visitkorea.or.kr' },
+          { id: 'h_dmz_3', name: { ko: '지지향 게스트하우스 (파주 출판도시 북스테이)', en: 'Jijihyang Bookstay Paju (Heritage)', vi: 'Jijihyang Bookstay Paju (Văn hóa)' }, grade: '전통 한옥', pricePerNightKrw: 140000, breakfast: true, feature: '파주 출판도시 문화스테이 & 지혜의 숲 인접', extUrl: 'https://www.jijihyang.com' }
         ]
       }
     ],
@@ -2151,14 +2187,18 @@ const FAQ_I18N_EXTRA = {
     h_ad_1: { ja: '安東 クルメ伝統韓屋リゾート', zh: '安东古宅度假村 Gurume', th: 'Gurume Traditional Hanok Resort', mn: 'Гүрүмэ уламжлалт Ханок амралт', ru: 'Gurume Ханок Резорт Андон', tl: 'Gurume Traditional Hanok Resort' },
     h_ad_2: { ja: 'ヒルトン慶州（普門湖 5つ星）', zh: '庆州希尔顿酒店 (普门湖 5星)', th: 'Hilton Gyeongju (5★ ทะเลสาบโบนมุน)', mn: 'Хилтон Кёнжү (5★ Бомүн нуур)', ru: 'Hilton Gyeongju (5★ Бомун)', tl: 'Hilton Gyeongju (5★ Bomun Lake)' },
     h_ad_3: { ja: 'スタンフォードホテル安東（4つ星）', zh: '安东斯坦福酒店 (4星)', th: 'Stanford Hotel Andong (4★)', mn: 'Стэнфорд буудал Андун (4★)', ru: 'Stanford Hotel Andong (4★)', tl: 'Stanford Hotel Andong (4★)' },
+    h_ad_4: { ja: 'ラハンセレクト慶州（普門団地 5つ星）', zh: '庆州蓝海精选酒店 (普门湖 5星)', th: 'Lahan Select Gyeongju (5★ โบนมุน)', mn: 'Лахан Селект Кёнжү (5★ Бомүн)', ru: 'Lahan Select Gyeongju (5★)', tl: 'Lahan Select Gyeongju (5★ Bomun)' },
     h_ys_1: { ja: 'ソノカム麗水（梧桐島 5つ星）', zh: '丽水索诺酒店 (5星海景)', th: 'Sono Calm Yeosu (5★ วิวทะเล)', mn: 'Соно Калм Ёсү (5★ Далайн эрэг)', ru: 'Sono Calm Yeosu (5★)', tl: 'Sono Calm Yeosu (5★ Ocean)' },
     h_ys_2: { ja: 'ラマダプラザ麗水（4つ星）', zh: '丽水华美达广场酒店 (4星)', th: 'Ramada Plaza Yeosu (4★)', mn: 'Рамада Плаза Ёсү (4★)', ru: 'Ramada Plaza Yeosu (4★)', tl: 'Ramada Plaza Yeosu (4★)' },
     h_ys_3: { ja: 'ユートップマリーナホテル＆リゾート麗水', zh: '丽水 Utop Marina 度假酒店', th: 'Utop Marina Hotel & Resort Yeosu', mn: 'Ютоп Марина буудал Ёсү', ru: 'Utop Marina Resort Yeosu', tl: 'Utop Marina Hotel & Resort Yeosu' },
+    h_ys_4: { ja: 'ヒドゥンベイホテル麗水（突山海岸 4つ星）', zh: '丽水隐湾酒店 (突山海景 4星)', th: 'Hidden Bay Hotel Yeosu (4★ วิวทะเล)', mn: 'Хидден Бэй буудал Ёсү (4★ Далай)', ru: 'Hidden Bay Hotel Yeosu (4★)', tl: 'Hidden Bay Hotel Yeosu (4★ Oceanfront)' },
     h_gj_1: { ja: 'ホリデイ・イン光州（5つ星）', zh: '光州假日酒店 (5星)', th: 'Holiday Inn Gwangju (5★)', mn: 'Холидэй Инн Гуанжу (5★)', ru: 'Holiday Inn Gwangju (5★)', tl: 'Holiday Inn Gwangju (5★)' },
     h_gj_2: { ja: 'ラマダプラザ忠壮（4つ星）', zh: '光州忠壮华美达酒店 (4星)', th: 'Ramada Plaza Chungjang (4★)', mn: 'Рамада Плаза Чунжан (4★)', ru: 'Ramada Plaza Chungjang (4★)', tl: 'Ramada Plaza Chungjang (4★)' },
     h_gj_3: { ja: 'ユートップブティックホテル光州', zh: '光州 Utop 精品酒店', th: 'Utop Boutique Hotel Gwangju', mn: 'Ютоп Бутик буудал Гуанжу', ru: 'Utop Boutique Hotel Gwangju', tl: 'Utop Boutique Hotel Gwangju' },
+    h_gj_4: { ja: 'ACCデザインホテル光州（忠壮路ブティック）', zh: '光州 ACC 设计酒店 (忠壮路精品)', th: 'ACC Design Hotel Gwangju (4★ บูติก)', mn: 'ACC Дизайн буудал Гуанжу (4★)', ru: 'ACC Design Hotel Gwangju (4★)', tl: 'ACC Design Hotel Gwangju (4★ Boutique)' },
     h_dmz_1: { ja: 'ソノカム高陽（5つ星）', zh: '高阳索诺酒店 (5星)', th: 'Sono Calm Goyang (5★)', mn: 'Соно Калм Гоян (5★)', ru: 'Sono Calm Goyang (5★)', tl: 'Sono Calm Goyang (5★)' },
-    h_dmz_2: { ja: 'Mステイホテル坡州', zh: '坡州 M-Stay 酒店', th: 'M-Stay Hotel Paju', mn: 'M-Stay буудал Пажү', ru: 'M-Stay Hotel Paju', tl: 'M-Stay Hotel Paju' }
+    h_dmz_2: { ja: 'Mステイホテル坡州', zh: '坡州 M-Stay 酒店', th: 'M-Stay Hotel Paju', mn: 'M-Stay буудал Пажү', ru: 'M-Stay Hotel Paju', tl: 'M-Stay Hotel Paju' },
+    h_dmz_3: { ja: '智之郷ゲストハウス（坡州出版都市ブックステイ）', zh: '坡州出版城智之乡文化书香酒店', th: 'Jijihyang Bookstay Paju (วัฒนธรรม)', mn: 'Жижихян номын буудал Пажү', ru: 'Jijihyang Bookstay Paju', tl: 'Jijihyang Bookstay Paju (Heritage)' }
   };
   dbObj.regionalPackages.forEach(p => {
     if (PKG_NAME_EXTRA[p.id]) Object.assign(p.name, PKG_NAME_EXTRA[p.id]);
@@ -2220,3 +2260,44 @@ const TourStore = {
     return logEntry;
   }
 };
+
+const HOTEL_DETAIL_SPECS = {
+  h_bs_1: { koLoc: '부산광역시 해운대구 해운대해변로 296', enLoc: '296 Haeundaehaebyeon-ro, Haeundae-gu, Busan', rooms: 'Deluxe Twin / Double / Ocean Suite', amenities: ['Cimer Ocean Spa', 'Outdoor Heated Pool', 'Kids Village', '24h Concierge', 'Free Wi-Fi'] },
+  h_bs_2: { koLoc: '부산광역시 해운대구 달맞이길 30 (LCT 타워)', enLoc: '30 Dalmaji-gil, Haeundae-gu, Busan (LCT)', rooms: 'Grand Deluxe / Premier Ocean / Signiel Suite', amenities: ['Infinity Pool', 'Chao Lan Michelin Dining', 'Chantecaille Spa', 'Salon de Signiel', 'Valet Parking'] },
+  h_bs_3: { koLoc: '부산광역시 수영구 광안해변로 255', enLoc: '255 Gwanganhaebyeon-ro, Suyeong-gu, Busan', rooms: 'Ocean Twin / Terrace Double / Family Suite', amenities: ['Gwangan Bridge View', 'Rooftop Lounge', 'Breakfast Cafe', 'Luggage Storage', 'Free Wi-Fi'] },
+  h_bs_4: { koLoc: '부산광역시 부산진구 가야대로 772 (서면)', enLoc: '772 Gaya-daero, Busanjin-gu, Busan (Seomyeon)', rooms: 'Superior Twin / Deluxe Double / Club Suite', amenities: ['Lotte Duty-Free Direct', 'Outdoor Pool', 'Fitness & Sauna', 'Multilingual Desk', 'Subway 1 min'] },
+  h_sl_1: { koLoc: '서울특별시 중구 을지로 30 (명동·시청)', enLoc: '30 Eulji-ro, Jung-gu, Seoul (Myeongdong)', rooms: 'Main Tower Deluxe / Executive Twin / Suite', amenities: ['Lotte Dept & Duty-Free', 'Executive Lounge', 'Indoor Pool & Sauna', 'Airport Limousine Stop', '24h Concierge'] },
+  h_sl_2: { koLoc: '서울특별시 종로구 삼봉로 71 (광화문)', enLoc: '71 Sambong-ro, Jongno-gu, Seoul (Gwanghwamun)', rooms: 'Standard Double / Twin / Premier Family', amenities: ['5 min to Gyeongbokgung', 'Cafe & Buffet', 'Fitness Center', 'Business Corner', 'Free Wi-Fi'] },
+  h_sl_3: { koLoc: '서울특별시 종로구 계동길 49-23 (북촌 한옥마을)', enLoc: '49-23 Gyedong-gil, Jongno-gu, Seoul (Bukchon)', rooms: 'Traditional Ondol Hanok / Courtyard Suite', amenities: ['130-Yr Heritage Hanok', 'Yellow Clay Sauna', 'Royal Korean Breakfast', 'Tea Ceremony', 'Private Garden'] },
+  h_sl_4: { koLoc: '서울특별시 종로구 새문안로 97 (광화문)', enLoc: '97 Saemunan-ro, Jongno-gu, Seoul (Gwanghwamun)', rooms: 'Premier Palace View / Corner Suite / Family', amenities: ['Michelin Yu Yuan', 'Korean Sauna & Spa', '3-Lane Indoor Pool', 'Kids For All Seasons', '24h Multilingual Staff'] },
+  h_ad_1: { koLoc: '경상북도 안동시 성곡동 129-1 (월영교 인접)', enLoc: '129-1 Seonggok-dong, Andong-si, Gyeongbuk', rooms: 'Heritage Hanok Ondol / Family Pavilion', amenities: ['200-Yr Old Hanok Houses', 'Korean Royal Dining', 'Book Cafe', 'Wolyeonggyo Bridge Walk', 'Traditional Culture'] },
+  h_ad_2: { koLoc: '경상북도 경주시 보문로 484-7 (보문단지)', enLoc: '484-7 Bomun-ro, Gyeongju-si, Gyeongbuk', rooms: 'Deluxe Lake View / Family Twin / Suite', amenities: ['Bomun Lake View', 'Eureka Indoor/Outdoor Pool', 'Kids Club', 'Breakfast Buffet', 'Free Parking'] },
+  h_ad_3: { koLoc: '경상북도 안동시 풍천면 도청대로 152 (하회마을 인접)', enLoc: '152 Docheong-daero, Pungcheon-myeon, Andong', rooms: 'Superior Twin / Deluxe Double / Ondol', amenities: ['10 min to Hahoe Village', 'Nakdong River View', 'Fitness & Sauna', 'Banquet & Dining', 'Free Wi-Fi'] },
+  h_ad_4: { koLoc: '경상북도 경주시 보문로 338 (보문관광단지)', enLoc: '338 Bomun-ro, Gyeongju-si, Gyeongbuk', rooms: 'Lake View Twin / Kids Suite / Premier Double', amenities: ['All-Season Infinity Pool', 'Bowling & Kids Wonderland', 'Bookstore Lounge', 'Sauna & Spa', 'Breakfast Buffet'] },
+  h_ys_1: { koLoc: '전라남도 여수시 오동도로 111 (오동도 입구)', enLoc: '111 Odongdo-ro, Yeosu-si, Jeonnam', rooms: 'Ocean Tower Twin / Family / Ondol Suite', amenities: ['Odongdo Panorama View', 'Sauna & Fitness', 'KTX Yeosu Expo 5 min', 'Sea View Dining', 'Free Parking'] },
+  h_ys_2: { koLoc: '전라남도 여수시 돌산읍 강남로 11', enLoc: '11 Gangnam-ro, Dolsan-eup, Yeosu-si, Jeonnam', rooms: 'Ocean Twin / Double / Terrace Suite', amenities: ['Rooftop Infinity Pool', 'Ocean Zipline', 'Dolsan Bridge Night View', 'Sky Lounge', 'Free Wi-Fi'] },
+  h_ys_3: { koLoc: '전라남도 여수시 오동도로 61-15', enLoc: '61-15 Odongdo-ro, Yeosu-si, Jeonnam', rooms: 'Ocean Terrace Twin / Suite / Family', amenities: ['All-Room Ocean Terrace', 'Heated Outdoor Pool', 'Yacht Marina Access', 'Convenience Store', 'Free Parking'] },
+  h_ys_4: { koLoc: '전라남도 여수시 신월로 496-25', enLoc: '496-25 Sinwol-ro, Yeosu-si, Jeonnam', rooms: 'Ocean Double / Deluxe Twin / Kids Suite', amenities: ['100% Ocean View Rooms', 'Infinity Sauna & Pool', 'Coastal Walking Trail', 'Breakfast Buffet', 'Free Parking'] },
+  h_gj_1: { koLoc: '광주광역시 서구 상무누리로 55 (김대중컨벤션센터 옆)', enLoc: '55 Sangmunuri-ro, Seo-gu, Gwangju', rooms: 'Standard Twin / King / Executive Suite', amenities: ['Next to Kimdaejung Center', 'Indoor Pool & Sauna', 'Dionysus Dining', 'Airport Bus Stop', 'Free Wi-Fi'] },
+  h_gj_2: { koLoc: '광주광역시 동구 충장로 108 (ACC 도보 3분)', enLoc: '108 Chungjang-ro, Dong-gu, Gwangju', rooms: 'Superior Twin / Deluxe Double / Family', amenities: ['3 min to ACC & Street Food', 'Fitness Center', '24h Front Desk', 'Breakfast Restaurant', 'Free Parking'] },
+  h_gj_3: { koLoc: '광주광역시 서구 시청로 53 (상무지구)', enLoc: '53 Sicheong-ro, Seo-gu, Gwangju', rooms: 'Smart Residence Twin / Double / Suite', amenities: ['Kitchenette & Washer', 'Rooftop Bar', 'Business Lounge', 'Sangmu Station 5 min', 'Free Wi-Fi'] },
+  h_gj_4: { koLoc: '광주광역시 동구 문화전당로 23번길 30', enLoc: '30 Munhwajeondang-ro 23beon-gil, Dong-gu, Gwangju', rooms: 'Design Twin / Boutique Double / Terrace', amenities: ['2 min walk to ACC', 'Rooftop Lounge', 'Art Gallery Lobby', 'Cafe & Bakery', 'Free Wi-Fi'] },
+  h_dmz_1: { koLoc: '경기도 고양시 일산동구 태극로 20', enLoc: '20 Taegeuk-ro, Ilsandong-gu, Goyang-si, Gyeonggi', rooms: 'Superior Twin / Family Suite / Double', amenities: ['30 min to DMZ & ICN', 'Outdoor Pool', 'KINTEX & Aqua Planet', 'Multilingual Desk', 'Free Parking'] },
+  h_dmz_2: { koLoc: '경기도 파주시 경의로 1100 (야당역 인근)', enLoc: '1100 Gyeongui-ro, Paju-si, Gyeonggi', rooms: 'Standard Twin / Double / Ondol', amenities: ['15 min to Imjingak & Heyri', 'Breakfast Cafe', 'Convenience Store', 'Free Parking', 'Free Wi-Fi'] },
+  h_dmz_3: { koLoc: '경기도 파주시 회동길 145 (파주 출판도시)', enLoc: '145 Hoedong-gil, Paju-si, Gyeonggi (Book City)', rooms: 'Bookstay Twin / Ondol Hanok / Writer Room', amenities: ['24h Forest of Wisdom Library', 'No-TV Healing Stay', 'Book Cafe & Garden', 'Paju Outlets 10 min', 'Free Parking'] }
+};
+
+function getHotelDetailInfo(hotelId, locale = 'ko') {
+  const spec = HOTEL_DETAIL_SPECS[hotelId] || {
+    koLoc: '대한민국 주요 관광 거점',
+    enLoc: 'Prime Korea Tour District',
+    rooms: 'Twin / Double / Family',
+    amenities: ['Free Wi-Fi', 'Breakfast', '24h Front Desk', 'Luggage Storage']
+  };
+  return {
+    location: locale === 'ko' ? spec.koLoc : spec.enLoc,
+    checkInOut: '15:00 / 11:00',
+    rooms: spec.rooms,
+    amenities: spec.amenities
+  };
+}
