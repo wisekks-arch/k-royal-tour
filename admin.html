@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +8,20 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Noto Sans KR', sans-serif; background: #f1f5f9; color: #1e293b; }
-    .admin-nav-btn.active { background: #0d9488; color: #fff; font-weight: 800; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    .admin-nav-btn.active {
+      background: #0d9488;
+      color: #fff;
+      font-weight: 800;
+    }
   </style>
 </head>
+
 <body class="min-h-screen flex flex-col">
 
   <!-- 상단 헤더 -->
@@ -24,8 +35,10 @@
     </div>
     <div class="flex items-center gap-2 text-xs font-bold">
       <a href="index.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25">🌐 고객 사이트 보기</a>
-      <a href="m-expense.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-400">📱 모바일 비용등록</a>
-      <button onclick="if(confirm('초기 샘플 데이터로 초기화하시겠습니까?')){TourStore.resetDb(); renderCurrentAdminTab();}" class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-600">DB 초기화</button>
+      <a href="m-expense.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-400">📱 모바일
+        비용등록</a>
+      <button onclick="if(confirm('초기 샘플 데이터로 초기화하시겠습니까?')){TourStore.resetDb(); renderCurrentAdminTab();}"
+        class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-600">DB 초기화</button>
     </div>
   </header>
 
@@ -34,15 +47,25 @@
     <aside class="w-full md:w-64 shrink-0 bg-white rounded-2xl p-3 shadow-sm border border-slate-200 h-fit">
       <div class="text-[11px] font-bold text-slate-400 px-3 py-1.5">ADMIN 9대 메뉴</div>
       <nav class="space-y-1 text-xs font-semibold">
-        <button onclick="switchAdminTab(1)" data-atab="1" class="admin-nav-btn active w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">1. 다국어 & 언어 활성화</button>
-        <button onclick="switchAdminTab(2)" data-atab="2" class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">2. 관광지·패키지·숙박·FAQ</button>
-        <button onclick="switchAdminTab(3)" data-atab="3" class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">3. 리무진 10대 & 배차·좌석</button>
-        <button onclick="switchAdminTab(4)" data-atab="4" class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">4. 공항 픽업·기사 요금</button>
-        <button onclick="switchAdminTab(5)" data-atab="5" class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">5. 날짜별 예약 마감 캘린더</button>
-        <button onclick="switchAdminTab(6)" data-atab="6" class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">6. 예약 내역 & 취소·수수료</button>
-        <button onclick="switchAdminTab(7)" data-atab="7" class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">7. 여행문의 양방향 번역센터</button>
-        <button onclick="switchAdminTab(8)" data-atab="8" class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">8. 행사별 비용·수지 정산·통계</button>
-        <button onclick="switchAdminTab(9)" data-atab="9" class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">9. 직원 계정 & 알림 설정</button>
+        <button onclick="switchAdminTab(1)" data-atab="1"
+          class="admin-nav-btn active w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">1. 다국어 & 언어
+          활성화</button>
+        <button onclick="switchAdminTab(2)" data-atab="2"
+          class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">2. 관광지·패키지·숙박·FAQ</button>
+        <button onclick="switchAdminTab(3)" data-atab="3"
+          class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">3. 리무진 10대 & 배차·좌석</button>
+        <button onclick="switchAdminTab(4)" data-atab="4"
+          class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">4. 공항 픽업·기사 요금</button>
+        <button onclick="switchAdminTab(5)" data-atab="5"
+          class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">5. 날짜별 예약 마감 캘린더</button>
+        <button onclick="switchAdminTab(6)" data-atab="6"
+          class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">6. 예약 내역 & 취소·수수료</button>
+        <button onclick="switchAdminTab(7)" data-atab="7"
+          class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">7. 여행문의 양방향 번역센터</button>
+        <button onclick="switchAdminTab(8)" data-atab="8"
+          class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">8. 행사별 비용·수지 정산·통계</button>
+        <button onclick="switchAdminTab(9)" data-atab="9"
+          class="admin-nav-btn w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100">9. 직원 계정 & 알림 설정</button>
       </nav>
     </aside>
 
@@ -52,7 +75,9 @@
     </main>
   </div>
 
-  <div id="adminToast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-teal-400"></div>
+  <div id="adminToast"
+    class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-teal-400">
+  </div>
 
   <script src="assets/data.js?v=20261130_01"></script>
   <script>
@@ -101,7 +126,7 @@
       } else if (currentAdminTab === 2) {
         area.innerHTML = `
           <h2 class="text-xl font-black text-[#0f2544] mb-1">2. 관광지 · 지역별 패키지 · 숙박 · FAQ 콘텐츠 관리</h2>
-          <p class="text-xs text-slate-500 mb-4">현재 활성화된 언어(${db.languages.filter(l=>l.active).map(l=>l.name).join(', ')}) 기준으로 패키지, 숙박업체, 관광지를 관리합니다.</p>
+          <p class="text-xs text-slate-500 mb-4">현재 활성화된 언어(${db.languages.filter(l => l.active).map(l => l.name).join(', ')}) 기준으로 패키지, 숙박업체, 관광지를 관리합니다.</p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
               <h3 class="font-bold text-sm mb-2">➕ 신규 관광지 추가</h3>
@@ -150,7 +175,7 @@
                   <div class="flex items-center justify-between p-2 rounded bg-slate-50 border">
                     <div><strong>${b.name}</strong> (${b.plate}) · ${b.grade} · ${b.driver}</div>
                     <div class="flex gap-2">
-                      <button onclick="toggleBusStatus(${i})" class="px-2 py-0.5 rounded ${b.status==='available'?'bg-teal-100 text-teal-800':'bg-amber-100 text-amber-800'} font-bold">${b.status==='available'?'운행가능':'정비중'}</button>
+                      <button onclick="toggleBusStatus(${i})" class="px-2 py-0.5 rounded ${b.status === 'available' ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'} font-bold">${b.status === 'available' ? '운행가능' : '정비중'}</button>
                       <button onclick="deleteBus(${i})" class="text-rose-600 font-bold">삭제</button>
                     </div>
                   </div>
@@ -161,12 +186,12 @@
               <h3 class="font-bold text-sm mb-3">📅 신규 날짜·노선 배차 등록</h3>
               <div class="grid grid-cols-2 gap-2 text-xs mb-3">
                 <select id="dispBusSel" class="border rounded px-2 py-1.5">
-                  ${db.busFleet.filter(b=>b.status==='available').map(b=>`<option value="${b.id}">${b.name} (${b.grade})</option>`).join('')}
+                  ${db.busFleet.filter(b => b.status === 'available').map(b => `<option value="${b.id}">${b.name} (${b.grade})</option>`).join('')}
                 </select>
                 <select id="dispRouteSel" class="border rounded px-2 py-1.5">
                   <option>서울 ➔ 부산</option><option>부산 ➔ 서울</option><option>서울 ➔ 광주</option><option>서울 ➔ 안동</option><option>서울 ➔ 여수</option>
                 </select>
-                <input type="date" id="dispDateInp" class="border rounded px-2 py-1.5" value="${new Date(Date.now()+2*86400000).toISOString().split('T')[0]}">
+                <input type="date" id="dispDateInp" class="border rounded px-2 py-1.5" value="${new Date(Date.now() + 2 * 86400000).toISOString().split('T')[0]}">
                 <input type="time" id="dispTimeInp" class="border rounded px-2 py-1.5" value="09:00">
               </div>
               <button onclick="addBusDispatch()" class="w-full py-2 rounded-lg bg-[#0f2544] text-white text-xs font-bold mb-4">배차 스케줄 등록 (중복 자동방지)</button>
@@ -175,7 +200,7 @@
                 ${db.busDispatches.map((d, i) => `
                   <div class="flex items-center justify-between p-2 rounded border bg-slate-50">
                     <span>${d.date} ${d.time} · <strong>${d.route}</strong> (${d.busId})</span>
-                    <button onclick="toggleDispatchOpen(${i})" class="px-2 py-0.5 rounded font-bold ${d.status==='Open'?'bg-teal-600 text-white':'bg-rose-600 text-white'}">${d.status}</button>
+                    <button onclick="toggleDispatchOpen(${i})" class="px-2 py-0.5 rounded font-bold ${d.status === 'Open' ? 'bg-teal-600 text-white' : 'bg-rose-600 text-white'}">${d.status}</button>
                   </div>
                 `).join('')}
               </div>
@@ -224,7 +249,7 @@
           <p class="text-xs text-slate-500 mb-4">고객 예약 내역 조회 및 취소 시점별 위약금/환불 처리를 수행합니다.</p>
           <div class="space-y-2.5 text-xs">
             ${db.reservations.map((r, i) => `
-              <div class="p-4 rounded-xl border flex flex-wrap items-center justify-between gap-3 ${r.status==='Cancelled'?'bg-slate-100 opacity-70':'bg-white'}">
+              <div class="p-4 rounded-xl border flex flex-wrap items-center justify-between gap-3 ${r.status === 'Cancelled' ? 'bg-slate-100 opacity-70' : 'bg-white'}">
                 <div>
                   <div class="font-black text-sm text-[#0f2544]">${r.id} · ${r.customerName} (${r.locale.toUpperCase()})</div>
                   <div class="text-slate-600 mt-0.5">${r.type} · ${r.airportRoute} · 행사코드: <strong>${r.tourCode}</strong></div>
@@ -233,8 +258,8 @@
                 <div class="text-right">
                   <div class="font-black text-orange-600 text-sm">₩${r.totalKrw.toLocaleString()}</div>
                   <div class="mt-1 flex gap-2 justify-end">
-                    <span class="px-2 py-0.5 rounded font-bold ${r.status==='Confirmed'?'bg-teal-100 text-teal-800':'bg-rose-100 text-rose-800'}">${r.status}</span>
-                    ${r.status==='Confirmed' ? `<button onclick="cancelReservation(${i})" class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold">취소(20% 수수료)</button>` : ''}
+                    <span class="px-2 py-0.5 rounded font-bold ${r.status === 'Confirmed' ? 'bg-teal-100 text-teal-800' : 'bg-rose-100 text-rose-800'}">${r.status}</span>
+                    ${r.status === 'Confirmed' ? `<button onclick="cancelReservation(${i})" class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold">취소(20% 수수료)</button>` : ''}
                   </div>
                 </div>
               </div>
@@ -250,12 +275,12 @@
               <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
                 <div class="flex justify-between items-center mb-2">
                   <div>
-                    <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-bold">${inq.type==='custom'?'맞춤 행사 의뢰':'1:1 Q&A'}</span>
+                    <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-bold">${inq.type === 'custom' ? '맞춤 행사 의뢰' : '1:1 Q&A'}</span>
                     <strong class="ml-2 text-sm">${inq.customerName}</strong> (${inq.sourceLocale.toUpperCase()} · ${inq.email})
                   </div>
-                  <span class="px-2.5 py-0.5 rounded-full font-bold ${inq.status==='Answered'?'bg-teal-100 text-teal-800':'bg-amber-100 text-amber-800'}">${inq.status}</span>
+                  <span class="px-2.5 py-0.5 rounded-full font-bold ${inq.status === 'Answered' ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">${inq.status}</span>
                 </div>
-                ${inq.type==='custom' ? `<div class="mb-2 text-slate-600 bg-white p-2 rounded border">일정: ${inq.travelDates} | 인원: ${inq.paxDetail} | 공항: ${inq.airport} | 지역: ${(inq.regions||[]).join(',')} | 이동: ${inq.transport}</div>` : ''}
+                ${inq.type === 'custom' ? `<div class="mb-2 text-slate-600 bg-white p-2 rounded border">일정: ${inq.travelDates} | 인원: ${inq.paxDetail} | 공항: ${inq.airport} | 지역: ${(inq.regions || []).join(',')} | 이동: ${inq.transport}</div>` : ''}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-3">
                   <div class="p-2.5 rounded bg-white border"><strong class="text-slate-500 block mb-1">고객 원문 (${inq.sourceLocale}):</strong>${inq.originalText}</div>
                   <div class="p-2.5 rounded bg-amber-50 border border-amber-200"><strong class="text-amber-900 block mb-1">한국어 자동 번역본:</strong>${inq.koTranslatedText}</div>
@@ -263,7 +288,7 @@
                 <textarea id="replyKo_${i}" rows="2" class="w-full border rounded-lg p-2 bg-white mb-2" placeholder="한국어로 답변을 작성하세요...">${inq.adminReplyKo || ''}</textarea>
                 <div class="flex flex-wrap gap-2">
                   <button onclick="sendTranslatedReply(${i})" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-bold">🌐 고객 언어(${inq.sourceLocale.toUpperCase()})로 자동 번역 & 이메일 발송</button>
-                  ${inq.type==='custom' ? `<button onclick="convertInquiryToTour(${i})" class="px-4 py-2 rounded-lg bg-[#0f2544] text-white font-bold">➕ 8번 메뉴 신규 행사로 전환</button>` : ''}
+                  ${inq.type === 'custom' ? `<button onclick="convertInquiryToTour(${i})" class="px-4 py-2 rounded-lg bg-[#0f2544] text-white font-bold">➕ 8번 메뉴 신규 행사로 전환</button>` : ''}
                 </div>
                 ${inq.translatedReply ? `<div class="mt-2 p-2.5 rounded bg-teal-50 border border-teal-200 text-teal-900"><strong>발송된 자동 번역 답변 (${inq.sourceLocale.toUpperCase()}):</strong> ${inq.translatedReply}</div>` : ''}
               </div>
@@ -290,10 +315,10 @@
           </div>
           <div class="space-y-4 text-xs">
             ${db.tourOperations.map((op, i) => {
-              const expSum = op.expenses.reduce((s, e) => s + e.amountKrw, 0);
-              const profit = op.revenueKrw - expSum;
-              const margin = op.revenueKrw > 0 ? ((profit / op.revenueKrw) * 100).toFixed(1) : '0.0';
-              return `
+          const expSum = op.expenses.reduce((s, e) => s + e.amountKrw, 0);
+          const profit = op.revenueKrw - expSum;
+          const margin = op.revenueKrw > 0 ? ((profit / op.revenueKrw) * 100).toFixed(1) : '0.0';
+          return `
                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
                   <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
                     <div>
@@ -314,7 +339,7 @@
                   </div>
                 </div>
               `;
-            }).join('')}
+        }).join('')}
           </div>
         `;
       } else if (currentAdminTab === 9) {
@@ -329,8 +354,8 @@
                   <div class="p-2.5 rounded-lg border bg-slate-50 flex flex-wrap justify-between items-center gap-2">
                     <div><strong>${s.name}</strong> (${s.role})<br><span class="text-slate-500">${s.email} · ${s.phone}</span></div>
                     <div class="flex gap-1.5">
-                      <button onclick="toggleStaffNotify(${i}, 'notifyBooking')" class="px-2 py-1 rounded font-bold ${s.notifyBooking?'bg-teal-600 text-white':'bg-slate-200'}">예약알림 ${s.notifyBooking?'ON':'OFF'}</button>
-                      <button onclick="toggleStaffNotify(${i}, 'notifyInquiry')" class="px-2 py-1 rounded font-bold ${s.notifyInquiry?'bg-orange-500 text-white':'bg-slate-200'}">문의알림 ${s.notifyInquiry?'ON':'OFF'}</button>
+                      <button onclick="toggleStaffNotify(${i}, 'notifyBooking')" class="px-2 py-1 rounded font-bold ${s.notifyBooking ? 'bg-teal-600 text-white' : 'bg-slate-200'}">예약알림 ${s.notifyBooking ? 'ON' : 'OFF'}</button>
+                      <button onclick="toggleStaffNotify(${i}, 'notifyInquiry')" class="px-2 py-1 rounded font-bold ${s.notifyInquiry ? 'bg-orange-500 text-white' : 'bg-slate-200'}">문의알림 ${s.notifyInquiry ? 'ON' : 'OFF'}</button>
                     </div>
                   </div>
                 `).join('')}
@@ -376,7 +401,7 @@
       db.languages[idx].active = !db.languages[idx].active;
       TourStore.saveDb(db);
       renderCurrentAdminTab();
-      showToast(`🌐 ${db.languages[idx].name} 상태가 [${db.languages[idx].active?'활성':'비활성'}]으로 변경되었습니다.`);
+      showToast(`🌐 ${db.languages[idx].name} 상태가 [${db.languages[idx].active ? '활성' : '비활성'}]으로 변경되었습니다.`);
     }
 
     function activateAllNineLanguages() {
@@ -396,15 +421,15 @@
       renderCurrentAdminTab();
       showToast('✅ 신규 관광지가 등록되었습니다.');
     }
-    function deleteAttraction(i) { const db = TourStore.getDb(); db.attractions.splice(i,1); TourStore.saveDb(db); renderCurrentAdminTab(); }
+    function deleteAttraction(i) { const db = TourStore.getDb(); db.attractions.splice(i, 1); TourStore.saveDb(db); renderCurrentAdminTab(); }
     function addNewBus() {
       const db = TourStore.getDb();
       const n = db.busFleet.length + 1;
-      db.busFleet.push({ id: 'bus_' + Date.now(), name: `리무진 ${n}호차`, plate: `서울70바 ${1000+n}`, grade: '28인승 우등', capacity: 28, driver: '전담 기사', status: 'available' });
+      db.busFleet.push({ id: 'bus_' + Date.now(), name: `리무진 ${n}호차`, plate: `서울70바 ${1000 + n}`, grade: '28인승 우등', capacity: 28, driver: '전담 기사', status: 'available' });
       TourStore.saveDb(db); renderCurrentAdminTab(); showToast(`🚌 리무진 ${n}호차가 추가되었습니다.`);
     }
-    function toggleBusStatus(i) { const db = TourStore.getDb(); db.busFleet[i].status = db.busFleet[i].status==='available'?'maintenance':'available'; TourStore.saveDb(db); renderCurrentAdminTab(); }
-    function deleteBus(i) { const db = TourStore.getDb(); db.busFleet.splice(i,1); TourStore.saveDb(db); renderCurrentAdminTab(); }
+    function toggleBusStatus(i) { const db = TourStore.getDb(); db.busFleet[i].status = db.busFleet[i].status === 'available' ? 'maintenance' : 'available'; TourStore.saveDb(db); renderCurrentAdminTab(); }
+    function deleteBus(i) { const db = TourStore.getDb(); db.busFleet.splice(i, 1); TourStore.saveDb(db); renderCurrentAdminTab(); }
     function addBusDispatch() {
       const busId = document.getElementById('dispBusSel').value;
       const route = document.getElementById('dispRouteSel').value;
@@ -417,10 +442,10 @@
       db.busDispatches.unshift({ id: 'disp_' + Date.now(), busId, route, date, time, pickupSpot: '서울역/명동 지정 승강장', priceKrw: 68000, status: 'Open', bookedSeats: [], blockedSeats: [] });
       TourStore.saveDb(db); renderCurrentAdminTab(); showToast('✅ 신규 버스 배차가 등록되었습니다.');
     }
-    function toggleDispatchOpen(i) { const db = TourStore.getDb(); db.busDispatches[i].status = db.busDispatches[i].status==='Open'?'Closed':'Open'; TourStore.saveDb(db); renderCurrentAdminTab(); }
+    function toggleDispatchOpen(i) { const db = TourStore.getDb(); db.busDispatches[i].status = db.busDispatches[i].status === 'Open' ? 'Closed' : 'Open'; TourStore.saveDb(db); renderCurrentAdminTab(); }
     function updateAirportPrice(i) { const db = TourStore.getDb(); db.airportTransfers[i].priceKrw = parseInt(document.getElementById(`atPrice_${i}`).value) || 0; TourStore.saveDb(db); showToast('✅ 공항 픽업 요금이 수정되었습니다.'); }
-    function addClosedDate() { const dt = document.getElementById('closeDateInput').value; if(!dt) return; const db = TourStore.getDb(); if(!db.closedDates.includes(dt)) db.closedDates.push(dt); TourStore.saveDb(db); renderCurrentAdminTab(); }
-    function removeClosedDate(i) { const db = TourStore.getDb(); db.closedDates.splice(i,1); TourStore.saveDb(db); renderCurrentAdminTab(); }
+    function addClosedDate() { const dt = document.getElementById('closeDateInput').value; if (!dt) return; const db = TourStore.getDb(); if (!db.closedDates.includes(dt)) db.closedDates.push(dt); TourStore.saveDb(db); renderCurrentAdminTab(); }
+    function removeClosedDate(i) { const db = TourStore.getDb(); db.closedDates.splice(i, 1); TourStore.saveDb(db); renderCurrentAdminTab(); }
     function cancelReservation(i) { const db = TourStore.getDb(); db.reservations[i].status = 'Cancelled'; TourStore.saveDb(db); renderCurrentAdminTab(); showToast('⚠️ 예약이 취소(수수료 정산) 처리되었습니다.'); }
     function sendTranslatedReply(i) {
       const db = TourStore.getDb();
@@ -455,4 +480,5 @@
     window.addEventListener('DOMContentLoaded', () => renderCurrentAdminTab());
   </script>
 </body>
+
 </html>

@@ -48,6 +48,11 @@
       pointer-events: none;
     }
 
+    .no-intro-transition,
+    .no-intro-transition * {
+      transition: none !important;
+    }
+
     .changho-door {
       position: absolute;
       top: 0;
@@ -231,7 +236,7 @@
           class="px-7 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-sm shadow-lg transition">
           메인 화면으로 바로 입장 ➔
         </button>
-        <span class="text-[11px] text-amber-200/80 font-semibold">창호문이 열린 뒤 5초 후 자동으로 메인 페이지로 이동합니다</span>
+        <span class="text-[11px] text-amber-200/80 font-semibold">약 3초 로딩 후 전통 창호문이 열리며 메인 페이지로 이동합니다</span>
       </div>
     </div>
 
@@ -1142,16 +1147,20 @@
       setTimeout(() => box.classList.add('hidden'), 3600);
     }
 
-    /* 1. 전통 창호문살 오프닝 인트로 제어 (2.5초 창호 열림 + 5초 한복 배례 감상 후 메인 이동) */
+    /* 1. 전통 창호문살 오프닝 인트로 제어 (3초 로딩 유지 → 2.5초 창호 열림 → 4.5초 한복 배례 감상 후 메인 이동) */
     let introOpenTimer = null;
     let introAutoCloseTimer = null;
     function playIntroAnimation() {
       const overlay = document.getElementById('hanokIntroOverlay');
       if (introOpenTimer) clearTimeout(introOpenTimer);
       if (introAutoCloseTimer) clearTimeout(introAutoCloseTimer);
+      // 전환 효과를 일시 중지해 창호문이 닫힌 초기 상태로 즉시 리셋 (다시보기 시 역방향 슬라이드 깨짐 방지)
+      overlay.classList.add('no-intro-transition');
       overlay.classList.remove('hidden-intro', 'intro-opened');
-      introOpenTimer = setTimeout(() => overlay.classList.add('intro-opened'), 400);
-      introAutoCloseTimer = setTimeout(() => closeIntro(), 7900);
+      void overlay.offsetWidth;
+      overlay.classList.remove('no-intro-transition');
+      introOpenTimer = setTimeout(() => overlay.classList.add('intro-opened'), 3000);
+      introAutoCloseTimer = setTimeout(() => closeIntro(), 10000);
     }
     function closeIntro() {
       if (introOpenTimer) clearTimeout(introOpenTimer);
