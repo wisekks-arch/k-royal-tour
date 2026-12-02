@@ -997,7 +997,7 @@
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-slate-900 text-white text-xs font-bold shadow-2xl border border-amber-400">
   </div>
 
-  <script src="assets/data.js?v=20261202_03"></script>
+  <script src="assets/data.js?v=20261202_04"></script>
   <script>
     let currentLocale = localStorage.getItem('kroyal_locale') || 'ko';
     let selectedPkgId = 'busan';
@@ -1302,6 +1302,10 @@
         });
       });
       if (typeof renderMemberHeader === 'function') renderMemberHeader();
+      if (typeof syncAuthModalUI === 'function') {
+        const authModal = document.getElementById('authModal');
+        if (authModal && !authModal.classList.contains('hidden')) syncAuthModalUI();
+      }
 
       // 섹션 제목/설명 및 모든 옵션 선택지(select/button) 다국어 동기화
       document.getElementById('uiAttTitle').innerText = tx('attTitle', currentLocale);
