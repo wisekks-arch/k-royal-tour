@@ -194,7 +194,8 @@
         <div class="flex justify-between"><span>나랏말싸미</span><span>훈민정음</span></div>
         <div class="text-right text-xs md:text-sm opacity-80">아름다운 대한민국 · 한옥의 멋</div>
       </div>
-      <div class="relative z-10 bg-[#fcf7ea]/92 px-8 py-7 rounded-2xl border-4 border-[#6b3e1b] text-center shadow-2xl backdrop-blur-sm">
+      <div
+        class="relative z-10 bg-[#fcf7ea]/92 px-8 py-7 rounded-2xl border-4 border-[#6b3e1b] text-center shadow-2xl backdrop-blur-sm">
         <div class="text-base tracking-widest text-[#7c2d12] font-bold mb-2">대한민국 전통의 미 · 歡迎</div>
         <div class="serif-kr text-5xl md:text-6xl font-black text-[#1e293b]">어서 오세요</div>
         <div class="serif-kr text-xs md:text-sm font-bold text-[#6b3e1b] mt-2 tracking-widest">귀한 발걸음을 진심으로 환영합니다</div>
@@ -205,7 +206,8 @@
         <div class="flex justify-between"><span>천년의 미소</span><span>백의민족</span></div>
         <div class="text-left text-xs md:text-sm opacity-80">정성을 다해 모시겠습니다 · 가나다라</div>
       </div>
-      <div class="relative z-10 bg-[#fcf7ea]/92 px-8 py-7 rounded-2xl border-4 border-[#6b3e1b] text-center shadow-2xl backdrop-blur-sm">
+      <div
+        class="relative z-10 bg-[#fcf7ea]/92 px-8 py-7 rounded-2xl border-4 border-[#6b3e1b] text-center shadow-2xl backdrop-blur-sm">
         <!-- 태극 문양 SVG (2배 확대: w-20 h-20) -->
         <svg class="w-20 h-20 mx-auto mb-2" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="46" fill="#fff" stroke="#1e293b" stroke-width="3" />
@@ -226,7 +228,8 @@
       <!-- 한복 입은 여성이 공수하며 배례(인사)하는 실사풍 환영 이미지 -->
       <div
         class="hanbok-bow mx-auto w-56 h-56 md:w-64 md:h-64 mb-4 rounded-full overflow-hidden border-4 border-amber-300/80 shadow-2xl bg-amber-950/40">
-        <img src="assets/images/hanbok_bow_welcome.jpg" alt="전통 한복을 입고 정중히 배례하는 환영 인사" class="w-full h-full object-cover object-top">
+        <img src="assets/images/hanbok_bow_welcome.jpg" alt="전통 한복을 입고 정중히 배례하는 환영 인사"
+          class="w-full h-full object-cover object-top">
       </div>
       <h1 id="introWelcomeTitle" class="serif-kr text-4xl md:text-5xl font-black text-amber-200 tracking-wide mb-2">
         Welcome to Korea</h1>
@@ -270,6 +273,7 @@
           </button>
           <select id="langSwitcher" onchange="changeLocale(this.value)"
             class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1.5 rounded-md border border-amber-400/70 cursor-pointer shrink-0"></select>
+          <div id="memberHeaderArea" class="flex items-center gap-1.5 shrink-0"></div>
           <a href="admin.html" id="linkAdmin"
             class="px-2.5 py-1.5 rounded-md bg-teal-600 hover:bg-teal-500 text-[11px] font-bold whitespace-nowrap">Admin</a>
           <a href="m-expense.html" id="linkMobileExp"
@@ -278,7 +282,9 @@
       </div>
 
       <!-- 2단: 7대 글로벌 표준 메뉴 (러시아어 등 긴 언어에서도 겹치거나 잘리지 않고 전체 표시) -->
-      <nav class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap py-2 text-xs font-bold border-t border-white/10" id="mainNavDesktop">
+      <nav
+        class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap py-2 text-xs font-bold border-t border-white/10"
+        id="mainNavDesktop">
         <button onclick="navigateMenu('regional')" data-menu="regional"
           class="nav-tab px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 transition whitespace-nowrap">지역상품예약</button>
         <button onclick="navigateMenu('attractions')" data-menu="attractions"
@@ -286,7 +292,8 @@
         <button onclick="navigateMenu('limousine')" data-menu="limousine"
           class="nav-tab px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 transition whitespace-nowrap">리무진버스</button>
         <button onclick="navigateMenu('airport')" data-menu="airport"
-          class="nav-tab px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 transition whitespace-nowrap">공항 픽업</button>
+          class="nav-tab px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 transition whitespace-nowrap">공항
+          픽업</button>
         <button onclick="navigateMenu('inquiry')" data-menu="inquiry"
           class="nav-tab px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 transition whitespace-nowrap">여행문의</button>
         <button onclick="navigateMenu('faq')" data-menu="faq"
@@ -350,7 +357,8 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h3 id="uiAttTitle" class="serif-kr text-2xl font-black text-[#0f2544]">🏯 대한민국 대표 관광지 · 테마파크 · 맛집 허브</h3>
-          <p id="uiAttDesc" class="text-sm text-slate-600 mt-1">서울, 부산, 안동, 여수, 광주, 한국민속촌, DMZ의 핵심 명소와 입장권 예매 정보를 확인하세요.</p>
+          <p id="uiAttDesc" class="text-sm text-slate-600 mt-1">서울, 부산, 안동, 여수, 광주, 한국민속촌, DMZ의 핵심 명소와 입장권 예매 정보를 확인하세요.
+          </p>
         </div>
         <div class="flex flex-wrap gap-2">
           <select id="attRegionFilter" onchange="renderAttractions()"
@@ -383,7 +391,8 @@
     <section id="sec-regional" class="menu-section hidden">
       <div class="mb-6">
         <h3 id="uiRegTitle" class="serif-kr text-2xl font-black text-[#0f2544]">🗺️ 지역별 대표 여행 패키지 상품 구성 빌더</h3>
-        <p id="uiRegDesc" class="text-sm text-slate-600 mt-1">지역 선택 ➔ 기간(1박2일·2박3일·3박4일) ➔ 대표 숙박업체 ➔ 교통(리무진 좌석·KTX·렌터카) ➔ 공항 픽업까지 한 번에
+        <p id="uiRegDesc" class="text-sm text-slate-600 mt-1">지역 선택 ➔ 기간(1박2일·2박3일·3박4일) ➔ 대표 숙박업체 ➔ 교통(리무진 좌석·KTX·렌터카)
+          ➔ 공항 픽업까지 한 번에
           견적을 내고 예약하세요.</p>
       </div>
 
@@ -463,7 +472,8 @@
               class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-between gap-3">
               <div class="text-xs">
                 <div data-i18n="limoConnectTitle" class="font-bold text-teal-900">전용 리무진 버스 좌석 연결</div>
-                <div id="pkgLimousineSelectedInfo" data-i18n="limoConnectNone" class="text-teal-700 mt-0.5">선택된 좌석 없음 (아래 버튼으로 좌석을 지정하거나 자동 배정)
+                <div id="pkgLimousineSelectedInfo" data-i18n="limoConnectNone" class="text-teal-700 mt-0.5">선택된 좌석 없음
+                  (아래 버튼으로 좌석을 지정하거나 자동 배정)
                 </div>
               </div>
               <button data-i18n="limoOpenMap" onclick="navigateMenu('limousine')"
@@ -511,9 +521,11 @@
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label class="flex items-center gap-1.5 font-bold cursor-pointer">
-                  <input type="checkbox" id="rentalSuperCdw" checked onchange="updatePkgQuote()"> <span data-i18n="rentalCdwLabel">완전자차 보험 (Super CDW) 포함</span>
+                  <input type="checkbox" id="rentalSuperCdw" checked onchange="updatePkgQuote()"> <span
+                    data-i18n="rentalCdwLabel">완전자차 보험 (Super CDW) 포함</span>
                 </label>
-                <span data-i18n="rentalIdpWarn" class="text-orange-700 font-semibold">⚠️ 외국인 운전자: 여권 + 국제운전면허증(IDP) 실물 지참 필수</span>
+                <span data-i18n="rentalIdpWarn" class="text-orange-700 font-semibold">⚠️ 외국인 운전자: 여권 + 국제운전면허증(IDP) 실물
+                  지참 필수</span>
               </div>
             </div>
           </div>
@@ -553,15 +565,18 @@
                   class="w-full border rounded-lg px-2.5 py-2 bg-slate-100 font-black text-[#0f2544]">
               </div>
               <div class="md:col-span-2 bg-slate-50 rounded-xl p-3 border border-slate-200">
-                <label data-i18n="paxGroupTitle" class="font-bold block mb-2 text-[#0f2544]">👥 탑승·투어 인원 상세 구분 (성인/소인 & 남성/여성) *</label>
+                <label data-i18n="paxGroupTitle" class="font-bold block mb-2 text-[#0f2544]">👥 탑승·투어 인원 상세 구분 (성인/소인 &
+                  남성/여성) *</label>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <div>
-                    <label data-i18n="adultLabel" class="text-[11px] font-bold text-slate-600 block mb-1">성인 (Adult)</label>
+                    <label data-i18n="adultLabel" class="text-[11px] font-bold text-slate-600 block mb-1">성인
+                      (Adult)</label>
                     <input type="number" id="pkgAdults" value="2" min="0" max="40" onchange="syncPkgPaxCounts()"
                       class="w-full border rounded-lg px-2.5 py-1.5 bg-white font-bold">
                   </div>
                   <div>
-                    <label data-i18n="childLabel" class="text-[11px] font-bold text-slate-600 block mb-1">소인 (Child, 30%↓)</label>
+                    <label data-i18n="childLabel" class="text-[11px] font-bold text-slate-600 block mb-1">소인 (Child,
+                      30%↓)</label>
                     <input type="number" id="pkgChildren" value="0" min="0" max="40" onchange="syncPkgPaxCounts()"
                       class="w-full border rounded-lg px-2.5 py-1.5 bg-white font-bold">
                   </div>
@@ -571,7 +586,8 @@
                       class="w-full border rounded-lg px-2.5 py-1.5 bg-white font-bold">
                   </div>
                   <div>
-                    <label data-i18n="femaleLabel" class="text-[11px] font-bold text-rose-700 block mb-1">여성 (Female)</label>
+                    <label data-i18n="femaleLabel" class="text-[11px] font-bold text-rose-700 block mb-1">여성
+                      (Female)</label>
                     <input type="number" id="pkgFemale" value="1" min="0" max="40" onchange="updatePkgQuote()"
                       class="w-full border rounded-lg px-2.5 py-1.5 bg-white font-bold">
                   </div>
@@ -579,8 +595,8 @@
               </div>
               <div>
                 <label data-i18n="custNameLabel" class="font-bold block mb-1">대표 예약자 성명 *</label>
-                <input type="text" id="pkgCustName" data-i18n-ph="custNamePh" placeholder="예: John Smith / Nguyen Van Minh"
-                  class="w-full border rounded-lg px-2.5 py-2">
+                <input type="text" id="pkgCustName" data-i18n-ph="custNamePh"
+                  placeholder="예: John Smith / Nguyen Van Minh" class="w-full border rounded-lg px-2.5 py-2">
               </div>
               <div>
                 <label data-i18n="custEmailLabel" class="font-bold block mb-1">이메일 주소 (예약 확정서 수신) *</label>
@@ -595,7 +611,8 @@
         <div>
           <div class="bg-[#0f2544] text-white rounded-2xl p-5 shadow-xl sticky top-24 border-2 border-[#d4af37]/50">
             <div class="text-xs text-amber-300 font-bold mb-1">REAL-TIME PACKAGE QUOTE</div>
-            <h4 data-i18n="quoteTitle" class="text-lg font-black mb-4 border-b border-white/15 pb-3">🧾 실시간 패키지 견적 요약</h4>
+            <h4 data-i18n="quoteTitle" class="text-lg font-black mb-4 border-b border-white/15 pb-3">🧾 실시간 패키지 견적 요약
+            </h4>
             <div id="pkgReceiptLines" class="space-y-2.5 text-xs text-slate-200 mb-4"></div>
             <div class="border-t border-white/20 pt-3 mb-4">
               <div data-i18n="quoteTotalLabel" class="text-xs text-slate-300">총 예상 결제 금액</div>
@@ -605,7 +622,8 @@
               class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-black text-sm shadow-lg transition">
               실시간 견적 확정 & 예약하기
             </button>
-            <p data-i18n="quoteNotice" class="text-[11px] text-slate-300 text-center mt-2.5">예약 확정 시 고유 행사 코드 발급 및 담당 직원 이메일로 즉시 알림이 발송됩니다.</p>
+            <p data-i18n="quoteNotice" class="text-[11px] text-slate-300 text-center mt-2.5">예약 확정 시 고유 행사 코드 발급 및 담당 직원
+              이메일로 즉시 알림이 발송됩니다.</p>
           </div>
         </div>
       </div>
@@ -614,8 +632,10 @@
     <!-- [메뉴 3] 리무진버스 (항공사 좌석 지정 스타일 버스 전체 평면도 UI) -->
     <section id="sec-limousine" class="menu-section hidden">
       <div class="mb-6">
-        <h3 data-i18n="busTitle" class="serif-kr text-2xl font-black text-[#0f2544]">🚌 전용 리무진 버스 좌석 예매 (항공사 스타일 전체 평면도)</h3>
-        <p data-i18n="busDesc" class="text-sm text-slate-600 mt-1">1호차~10호차 중 배정된 고급 리무진(28인승 우등 / 21인승 프리미엄)의 창측·내측·1인 독립석을 직관적으로 선택해
+        <h3 data-i18n="busTitle" class="serif-kr text-2xl font-black text-[#0f2544]">🚌 전용 리무진 버스 좌석 예매 (항공사 스타일 전체 평면도)
+        </h3>
+        <p data-i18n="busDesc" class="text-sm text-slate-600 mt-1">1호차~10호차 중 배정된 고급 리무진(28인승 우등 / 21인승 프리미엄)의 창측·내측·1인
+          독립석을 직관적으로 선택해
           예매하세요.</p>
       </div>
 
@@ -627,19 +647,24 @@
             class="w-full h-56 object-cover rounded-xl shadow-sm border border-slate-200">
         </div>
         <div class="lg:col-span-7 space-y-3">
-          <div data-i18n="busFleetBadge" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">K-ROYAL LUXURY
+          <div data-i18n="busFleetBadge"
+            class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">K-ROYAL LUXURY
             FLEET (1호차 ~ 10호차 직영)</div>
-          <h4 data-i18n="busFleetTitle" class="serif-kr text-xl font-black text-[#0f2544]">현대 유니버스 노블 / 기아 그랜버드 실크로드 전용 리무진</h4>
-          <p data-i18n="busFleetDesc" class="text-xs text-slate-600 leading-relaxed">장거리 이동 시에도 피로감이 없도록 전 차량 항공기 비즈니스 클래스 수준의 리클라이닝 시트, 개별 USB-C
+          <h4 data-i18n="busFleetTitle" class="serif-kr text-xl font-black text-[#0f2544]">현대 유니버스 노블 / 기아 그랜버드 실크로드 전용
+            리무진</h4>
+          <p data-i18n="busFleetDesc" class="text-xs text-slate-600 leading-relaxed">장거리 이동 시에도 피로감이 없도록 전 차량 항공기 비즈니스
+            클래스 수준의 리클라이닝 시트, 개별 USB-C
             고속 충전, 초고속 무료 5G Wi-Fi, 생수 및 다국어 가이드 모니터를 기본 제공합니다.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
               <div data-i18n="bus28Title" class="font-black text-xs text-[#0f2544]">🛋️ 28인승 우등 리무진 (2+1 배열)</div>
-              <div data-i18n="bus28Desc" class="text-[11px] text-slate-600 mt-1">넓은 레그룸(145도 리클라이닝), 독립 1인 창측석(Solo) 및 동반자 2인석 완비</div>
+              <div data-i18n="bus28Desc" class="text-[11px] text-slate-600 mt-1">넓은 레그룸(145도 리클라이닝), 독립 1인 창측석(Solo) 및
+                동반자 2인석 완비</div>
             </div>
             <div class="bg-amber-50 rounded-xl p-3 border border-amber-200">
               <div data-i18n="bus21Title" class="font-black text-xs text-amber-900">👑 21인승 프리미엄 골드 (1+1+1 / 2+1)</div>
-              <div data-i18n="bus21Desc" class="text-[11px] text-amber-800 mt-1">165도 침대형 전동 시트, 개인 커튼·모니터·무선 충전, VIP 전담 호차</div>
+              <div data-i18n="bus21Desc" class="text-[11px] text-amber-800 mt-1">165도 침대형 전동 시트, 개인 커튼·모니터·무선 충전, VIP 전담
+                호차</div>
             </div>
           </div>
         </div>
@@ -679,11 +704,14 @@
           <!-- 예매자 정보 & 확정 -->
           <div class="bg-[#0f2544] text-white rounded-2xl p-5 shadow-lg">
             <h4 data-i18n="busSelectedTitle" class="font-black text-sm text-amber-300 mb-3">🎫 선택한 좌석 예매 확정</h4>
-            <div id="selectedBusSummary" data-i18n="busSelectedNone" class="text-xs text-slate-200 mb-3 bg-white/10 rounded-lg p-3">배정 버스와 좌석을 선택해
+            <div id="selectedBusSummary" data-i18n="busSelectedNone"
+              class="text-xs text-slate-200 mb-3 bg-white/10 rounded-lg p-3">배정 버스와 좌석을 선택해
               주세요.</div>
             <div class="grid grid-cols-2 gap-2 mb-2 text-xs text-slate-900">
-              <input type="text" id="busCustName" data-i18n-ph="busCustNamePh" placeholder="탑승자 성명 *" class="rounded-lg px-2.5 py-2 bg-white">
-              <input type="email" id="busCustEmail" data-i18n-ph="busCustEmailPh" placeholder="이메일 *" class="rounded-lg px-2.5 py-2 bg-white">
+              <input type="text" id="busCustName" data-i18n-ph="busCustNamePh" placeholder="탑승자 성명 *"
+                class="rounded-lg px-2.5 py-2 bg-white">
+              <input type="email" id="busCustEmail" data-i18n-ph="busCustEmailPh" placeholder="이메일 *"
+                class="rounded-lg px-2.5 py-2 bg-white">
             </div>
             <div class="grid grid-cols-4 gap-1.5 mb-3 text-[11px] text-slate-900">
               <div class="bg-white/95 rounded-lg p-1.5">
@@ -738,13 +766,17 @@
           <!-- 상태 범례 -->
           <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 mb-4">
             <span class="flex items-center gap-1"><span
-                class="w-3.5 h-3.5 rounded bg-white border-2 border-slate-300 inline-block"></span> <span data-i18n="legendAvail">선택 가능</span></span>
-            <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-teal-600 inline-block"></span> <span data-i18n="legendSel">내
-              선택</span></span>
-            <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-slate-300 inline-block"></span> <span data-i18n="legendOcc">예약
-              완료(X)</span></span>
+                class="w-3.5 h-3.5 rounded bg-white border-2 border-slate-300 inline-block"></span> <span
+                data-i18n="legendAvail">선택 가능</span></span>
+            <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-teal-600 inline-block"></span>
+              <span data-i18n="legendSel">내
+                선택</span></span>
+            <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-slate-300 inline-block"></span>
+              <span data-i18n="legendOcc">예약
+                완료(X)</span></span>
             <span class="flex items-center gap-1"><span
-                class="w-3.5 h-3.5 rounded bg-amber-200 border border-amber-500 inline-block"></span> <span data-i18n="legendBlk">가이드/VIP 잠금</span></span>
+                class="w-3.5 h-3.5 rounded bg-amber-200 border border-amber-500 inline-block"></span> <span
+                data-i18n="legendBlk">가이드/VIP 잠금</span></span>
           </div>
 
           <!-- 버스 동체 전체 평면도 -->
@@ -756,8 +788,10 @@
     <!-- [메뉴 4] 공항 픽업 -->
     <section id="sec-airport" class="menu-section hidden">
       <div class="mb-6">
-        <h3 data-i18n="airTitle" class="serif-kr text-2xl font-black text-[#0f2544]">✈️ 인천(ICN) & 김해(PUS) 공항 프라이빗 픽업 · 샌딩</h3>
-        <p data-i18n="airDesc" class="text-sm text-slate-600 mt-1">정찰제 투명 요금과 검증된 다국어 전담 운전기사(Chauffeur)가 입국장에서 안전하게 모십니다.</p>
+        <h3 data-i18n="airTitle" class="serif-kr text-2xl font-black text-[#0f2544]">✈️ 인천(ICN) & 김해(PUS) 공항 프라이빗 픽업 ·
+          샌딩</h3>
+        <p data-i18n="airDesc" class="text-sm text-slate-600 mt-1">정찰제 투명 요금과 검증된 다국어 전담 운전기사(Chauffeur)가 입국장에서 안전하게
+          모십니다.</p>
       </div>
 
       <!-- 공항 픽업 차량 이미지 및 차종 라인업 안내 -->
@@ -768,19 +802,26 @@
             class="w-full h-56 object-cover rounded-xl shadow-sm border border-slate-200">
         </div>
         <div class="lg:col-span-7 space-y-3">
-          <div data-i18n="airBadge" class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-black">PRIVATE
+          <div data-i18n="airBadge"
+            class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-black">PRIVATE
             CHAUFFEUR SERVICE (피켓 미팅 포함)</div>
-          <h4 data-i18n="airHeadline" class="serif-kr text-xl font-black text-[#0f2544]">입국장 1:1 피켓 미팅 & 수하물 맞춤형 프라이빗 픽업 차량 라인업</h4>
-          <p data-i18n="airSubDesc" class="text-xs text-slate-600 leading-relaxed">항공편 실시간 지연 추적 시스템으로 연착 시에도 추가 대기 요금 없이 안전하게 모십니다. 여행 인원과 캐리어
+          <h4 data-i18n="airHeadline" class="serif-kr text-xl font-black text-[#0f2544]">입국장 1:1 피켓 미팅 & 수하물 맞춤형 프라이빗 픽업
+            차량 라인업</h4>
+          <p data-i18n="airSubDesc" class="text-xs text-slate-600 leading-relaxed">항공편 실시간 지연 추적 시스템으로 연착 시에도 추가 대기 요금
+            없이 안전하게 모십니다. 여행 인원과 캐리어
             수량에 맞춰 최적의 차량을 선택하세요.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-              <div data-i18n="airSedanTitle" class="font-black text-xs text-[#0f2544]">🚘 이그제큐티브 세단 (제네시스 G80 / 그랜저)</div>
-              <div data-i18n="airSedanDesc" class="text-[11px] text-slate-600 mt-1">탑승 최대 3인 · 캐리어 3개 | 비즈니스·커플 VIP 이동 최적화</div>
+              <div data-i18n="airSedanTitle" class="font-black text-xs text-[#0f2544]">🚘 이그제큐티브 세단 (제네시스 G80 / 그랜저)
+              </div>
+              <div data-i18n="airSedanDesc" class="text-[11px] text-slate-600 mt-1">탑승 최대 3인 · 캐리어 3개 | 비즈니스·커플 VIP 이동
+                최적화</div>
             </div>
             <div class="bg-teal-50 rounded-xl p-3 border border-teal-200">
-              <div data-i18n="airVanTitle" class="font-black text-xs text-teal-900">🚐 대형 럭셔리 밴 (카니발 하이리무진 / 벤츠 스프린터)</div>
-              <div data-i18n="airVanDesc" class="text-[11px] text-teal-800 mt-1">탑승 최대 6~9인 · 캐리어 8개 | 가족·단체·골프백 수송 최적화</div>
+              <div data-i18n="airVanTitle" class="font-black text-xs text-teal-900">🚐 대형 럭셔리 밴 (카니발 하이리무진 / 벤츠 스프린터)
+              </div>
+              <div data-i18n="airVanDesc" class="text-[11px] text-teal-800 mt-1">탑승 최대 6~9인 · 캐리어 8개 | 가족·단체·골프백 수송 최적화
+              </div>
             </div>
           </div>
         </div>
@@ -815,23 +856,29 @@
               class="w-full border rounded-lg px-2.5 py-2">
           </div>
           <div class="md:col-span-2 bg-slate-50 rounded-xl p-3 border border-slate-200">
-            <label data-i18n="airPaxTitle" class="font-bold block mb-2 text-[#0f2544]">👥 탑승 인원 구분 (성인/소인 & 남성/여성)</label>
+            <label data-i18n="airPaxTitle" class="font-bold block mb-2 text-[#0f2544]">👥 탑승 인원 구분 (성인/소인 &
+              남성/여성)</label>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div>
                 <label data-i18n="adultLabel" class="text-[11px] font-bold text-slate-600 block mb-1">성인 (Adult)</label>
-                <input type="number" id="atAdults" value="2" min="0" max="20" class="w-full border rounded-lg px-2 py-1.5 bg-white font-bold">
+                <input type="number" id="atAdults" value="2" min="0" max="20"
+                  class="w-full border rounded-lg px-2 py-1.5 bg-white font-bold">
               </div>
               <div>
                 <label data-i18n="childLabel" class="text-[11px] font-bold text-slate-600 block mb-1">소인 (Child)</label>
-                <input type="number" id="atChildren" value="0" min="0" max="20" class="w-full border rounded-lg px-2 py-1.5 bg-white font-bold">
+                <input type="number" id="atChildren" value="0" min="0" max="20"
+                  class="w-full border rounded-lg px-2 py-1.5 bg-white font-bold">
               </div>
               <div>
                 <label data-i18n="maleLabel" class="text-[11px] font-bold text-sky-700 block mb-1">남성 (Male)</label>
-                <input type="number" id="atMale" value="1" min="0" max="20" class="w-full border rounded-lg px-2 py-1.5 bg-white font-bold">
+                <input type="number" id="atMale" value="1" min="0" max="20"
+                  class="w-full border rounded-lg px-2 py-1.5 bg-white font-bold">
               </div>
               <div>
-                <label data-i18n="femaleLabel" class="text-[11px] font-bold text-rose-700 block mb-1">여성 (Female)</label>
-                <input type="number" id="atFemale" value="1" min="0" max="20" class="w-full border rounded-lg px-2 py-1.5 bg-white font-bold">
+                <label data-i18n="femaleLabel" class="text-[11px] font-bold text-rose-700 block mb-1">여성
+                  (Female)</label>
+                <input type="number" id="atFemale" value="1" min="0" max="20"
+                  class="w-full border rounded-lg px-2 py-1.5 bg-white font-bold">
               </div>
             </div>
           </div>
@@ -845,8 +892,10 @@
     <!-- [메뉴 5] 여행문의 (양방향 자동 번역) -->
     <section id="sec-inquiry" class="menu-section hidden">
       <div class="mb-6">
-        <h3 data-i18n="inqTitle" class="serif-kr text-2xl font-black text-[#0f2544]">💬 다국어 자동 번역 여행문의 (맞춤 행사 의뢰 & 1:1 Q&A)</h3>
-        <p data-i18n="inqDesc" class="text-sm text-slate-600 mt-1">현재 선택된 언어로 문의하시면 한국 관리자에게 자동 번역 전달되며, 관리자의 한국어 답변은 고객님의 언어로 자동 번역되어
+        <h3 data-i18n="inqTitle" class="serif-kr text-2xl font-black text-[#0f2544]">💬 다국어 자동 번역 여행문의 (맞춤 행사 의뢰 & 1:1
+          Q&A)</h3>
+        <p data-i18n="inqDesc" class="text-sm text-slate-600 mt-1">현재 선택된 언어로 문의하시면 한국 관리자에게 자동 번역 전달되며, 관리자의 한국어 답변은
+          고객님의 언어로 자동 번역되어
           표시됩니다.</p>
       </div>
 
@@ -863,25 +912,27 @@
           <div id="inqFormCustom" class="space-y-3 text-xs">
             <h4 data-i18n="inqFormTitle" class="font-black text-base text-[#0f2544]">📋 맞춤 행사 진행 의뢰서</h4>
             <div class="grid grid-cols-2 gap-2.5">
-              <div><label data-i18n="inqNameLabel" class="font-bold block mb-1">의뢰자 성명 *</label><input type="text" id="inqCustName"
-                  class="w-full border rounded-lg px-2.5 py-2" placeholder="Name"></div>
-              <div><label data-i18n="inqEmailLabel" class="font-bold block mb-1">이메일 *</label><input type="email" id="inqCustEmail"
-                  class="w-full border rounded-lg px-2.5 py-2" placeholder="Email"></div>
-              <div><label data-i18n="inqDatesLabel" class="font-bold block mb-1">방문 일정 / 기간</label><input type="text" id="inqDates"
-                  class="w-full border rounded-lg px-2.5 py-2" placeholder="12/24 ~ 12/27 (3N4D)"></div>
-              <div><label data-i18n="inqPaxLabel" class="font-bold block mb-1">인원 및 성별 구성</label><input type="text" id="inqPax"
-                  class="w-full border rounded-lg px-2.5 py-2" placeholder="2M 2F, 1 Child"></div>
-              <div><label data-i18n="inqAirLabel" class="font-bold block mb-1">입·출국 공항</label><input type="text" id="inqAirport"
-                  class="w-full border rounded-lg px-2.5 py-2" value="ICN ➔ PUS"></div>
-              <div><label data-i18n="inqTransLabel" class="font-bold block mb-1">희망 이동수단</label><input type="text" id="inqTransport"
-                  class="w-full border rounded-lg px-2.5 py-2" value="Limousine + KTX"></div>
+              <div><label data-i18n="inqNameLabel" class="font-bold block mb-1">의뢰자 성명 *</label><input type="text"
+                  id="inqCustName" class="w-full border rounded-lg px-2.5 py-2" placeholder="Name"></div>
+              <div><label data-i18n="inqEmailLabel" class="font-bold block mb-1">이메일 *</label><input type="email"
+                  id="inqCustEmail" class="w-full border rounded-lg px-2.5 py-2" placeholder="Email"></div>
+              <div><label data-i18n="inqDatesLabel" class="font-bold block mb-1">방문 일정 / 기간</label><input type="text"
+                  id="inqDates" class="w-full border rounded-lg px-2.5 py-2" placeholder="12/24 ~ 12/27 (3N4D)"></div>
+              <div><label data-i18n="inqPaxLabel" class="font-bold block mb-1">인원 및 성별 구성</label><input type="text"
+                  id="inqPax" class="w-full border rounded-lg px-2.5 py-2" placeholder="2M 2F, 1 Child"></div>
+              <div><label data-i18n="inqAirLabel" class="font-bold block mb-1">입·출국 공항</label><input type="text"
+                  id="inqAirport" class="w-full border rounded-lg px-2.5 py-2" value="ICN ➔ PUS"></div>
+              <div><label data-i18n="inqTransLabel" class="font-bold block mb-1">희망 이동수단</label><input type="text"
+                  id="inqTransport" class="w-full border rounded-lg px-2.5 py-2" value="Limousine + KTX"></div>
             </div>
-            <div><label data-i18n="inqRegLabel" class="font-bold block mb-1">희망 방문 지역 & 여행 목적 (12줄 이상 상세 작성 가능)</label><textarea id="inqRegions"
-                rows="12" class="w-full border rounded-lg px-2.5 py-2 leading-relaxed"
+            <div><label data-i18n="inqRegLabel" class="font-bold block mb-1">희망 방문 지역 & 여행 목적 (12줄 이상 상세 작성
+                가능)</label><textarea id="inqRegions" rows="12"
+                class="w-full border rounded-lg px-2.5 py-2 leading-relaxed"
                 placeholder="Seoul, Busan, Jeonju, Andong / Family tour, Hanbok, K-Food..."></textarea>
             </div>
-            <div><label data-i18n="inqDetLabel" class="font-bold block mb-1">상세 요청 내용 * (8줄 이상 상세 작성 가능)</label><textarea id="inqDetail"
-                rows="8" class="w-full border rounded-lg px-2.5 py-2 leading-relaxed"
+            <div><label data-i18n="inqDetLabel" class="font-bold block mb-1">상세 요청 내용 * (8줄 이상 상세 작성
+                가능)</label><textarea id="inqDetail" rows="8"
+                class="w-full border rounded-lg px-2.5 py-2 leading-relaxed"
                 placeholder="Hotel grade, guide language, Halal/Vegetarian meal, baby seat..."></textarea>
             </div>
             <button data-i18n="inqSubmitCustom" onclick="submitInquiry('custom')"
@@ -892,13 +943,14 @@
           <div id="inqFormQna" class="hidden space-y-3 text-xs">
             <h4 data-i18n="qnaFormTitle" class="font-black text-base text-[#0f2544]">❓ 1:1 질문 작성하기</h4>
             <div class="grid grid-cols-2 gap-2.5">
-              <div><label data-i18n="qnaNameLabel" class="font-bold block mb-1">질문자 성명 *</label><input type="text" id="qnaName"
-                  class="w-full border rounded-lg px-2.5 py-2"></div>
-              <div><label data-i18n="qnaEmailLabel" class="font-bold block mb-1">이메일 *</label><input type="email" id="qnaEmail"
-                  class="w-full border rounded-lg px-2.5 py-2"></div>
+              <div><label data-i18n="qnaNameLabel" class="font-bold block mb-1">질문자 성명 *</label><input type="text"
+                  id="qnaName" class="w-full border rounded-lg px-2.5 py-2"></div>
+              <div><label data-i18n="qnaEmailLabel" class="font-bold block mb-1">이메일 *</label><input type="email"
+                  id="qnaEmail" class="w-full border rounded-lg px-2.5 py-2"></div>
             </div>
-            <div><label data-i18n="qnaTextLabel" class="font-bold block mb-1">질문 내용 *</label><textarea id="qnaText" rows="4"
-                class="w-full border rounded-lg px-2.5 py-2" placeholder="Ask anything in your language..."></textarea></div>
+            <div><label data-i18n="qnaTextLabel" class="font-bold block mb-1">질문 내용 *</label><textarea id="qnaText"
+                rows="4" class="w-full border rounded-lg px-2.5 py-2"
+                placeholder="Ask anything in your language..."></textarea></div>
             <button data-i18n="qnaSubmitBtn" onclick="submitInquiry('qna')"
               class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-black text-sm">질문 등록하기 (직원
               이메일 즉시 알림)</button>
@@ -934,7 +986,8 @@
       <div data-i18n="footerDesc">© 2026 K-Royal Inbound Tour. All rights reserved. | 멀티 공항(ICN/PUS) 인바운드 전문</div>
       <div class="flex gap-4">
         <a data-i18n="footerAdmin" href="admin.html" class="text-amber-300 hover:underline">PC 통합 관리자 (/admin)</a>
-        <a data-i18n="footerMobile" href="m-expense.html" class="text-teal-300 hover:underline">현장 진행자 모바일 비용등록 (/m/expense)</a>
+        <a data-i18n="footerMobile" href="m-expense.html" class="text-teal-300 hover:underline">현장 진행자 모바일 비용등록
+          (/m/expense)</a>
       </div>
     </div>
   </footer>
@@ -944,7 +997,7 @@
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-slate-900 text-white text-xs font-bold shadow-2xl border border-amber-400">
   </div>
 
-  <script src="assets/data.js?v=20261130_01"></script>
+  <script src="assets/data.js?v=20261202_03"></script>
   <script>
     let currentLocale = localStorage.getItem('kroyal_locale') || 'ko';
     let selectedPkgId = 'busan';
@@ -1054,6 +1107,17 @@
         mn: '⚠️ Зорчигчийн нэр болон и-мэйл хаягийг оруулна уу.',
         ru: '⚠️ Пожалуйста, введите имя и email пассажира.',
         tl: '⚠️ Pakilagay ang pangalan at email ng pasahero.'
+      },
+      errBusPaxMismatch: {
+        ko: '⚠️ 성인 소인 및 남성 여성의 수를 맞춰 주세요.',
+        en: '⚠️ Please match the number of adults/children and male/female passengers to the selected seats.',
+        vi: '⚠️ Vui lòng điều chỉnh số lượng người lớn/trẻ em và nam/nữ cho khớp với số ghế đã chọn.',
+        ja: '⚠️ 選択した座席数に合わせて大人・小人および男性・女性の人数を揃えてください。',
+        zh: '⚠️ 请使成人/儿童人数及男性/女性人数与所选座位数保持一致。',
+        th: '⚠️ กรุณาระบุจำนวนผู้ใหญ่/เด็ก และชาย/หญิง ให้ตรงกับจำนวนที่นั่งที่เลือก',
+        mn: '⚠️ Сонгосон суудлын тоотой том хүн/хүүхэд болон эрэгтэй/эмэгтэй зорчигчийн тоог тааруулна уу.',
+        ru: '⚠️ Пожалуйста, согласуйте количество взрослых/детей и мужчин/женщин с числом выбранных мест.',
+        tl: '⚠️ Pakitugma ang bilang ng matanda/bata at lalaki/babae sa napiling upuan.'
       },
       okBusBooked: {
         ko: '🎉 리무진 좌석 예매 완료!',
@@ -1237,6 +1301,7 @@
           btn.innerText = t(`menu_${k}`, currentLocale);
         });
       });
+      if (typeof renderMemberHeader === 'function') renderMemberHeader();
 
       // 섹션 제목/설명 및 모든 옵션 선택지(select/button) 다국어 동기화
       document.getElementById('uiAttTitle').innerText = tx('attTitle', currentLocale);
@@ -1793,16 +1858,24 @@
         showToast(trUi('errBusNameEmail'));
         return;
       }
-      const db = TourStore.getDb();
-      const disp = db.busDispatches.find(d => d.id === selectedDispatchId);
-      disp.bookedSeats.push(...selectedSeats);
-      const total = disp.priceKrw * selectedSeats.length;
-      const resId = `BUS-${Date.now().toString().slice(-6)}`;
 
       const adults = Math.max(0, parseInt(document.getElementById('busAdults').value) || 0);
       const children = Math.max(0, parseInt(document.getElementById('busChildren').value) || 0);
       const male = Math.max(0, parseInt(document.getElementById('busMale').value) || 0);
       const female = Math.max(0, parseInt(document.getElementById('busFemale').value) || 0);
+      const seatCount = selectedSeats.length;
+
+      // 선택한 좌석 수, 성인+소인 합계, 남성+여성 합계가 모두 일치할 때만 예약 진행
+      if (adults + children !== seatCount || male + female !== seatCount || adults + children !== male + female) {
+        showToast(trUi('errBusPaxMismatch'));
+        return;
+      }
+
+      const db = TourStore.getDb();
+      const disp = db.busDispatches.find(d => d.id === selectedDispatchId);
+      disp.bookedSeats.push(...selectedSeats);
+      const total = disp.priceKrw * selectedSeats.length;
+      const resId = `BUS-${Date.now().toString().slice(-6)}`;
       const paxText = `성인${adults}·소인${children}/남${male}·여${female}`;
 
       db.reservations.unshift({
@@ -2071,6 +2144,7 @@
       renderLanguageSwitcher();
       applyI18n();
       renderAllSections();
+      autofillMemberForms();
       navigateMenu('attractions');
 
       if (!sessionStorage.getItem('kroyal_intro_seen')) {
@@ -2082,7 +2156,7 @@
 
     // 어드민(/admin)에서 활성 언어를 변경하면 고객 사이트 탭에 즉시 반영
     window.addEventListener('storage', (e) => {
-      if (e.key === DB_STORAGE_KEY) {
+      if (e.key === DB_STORAGE_KEY || e.key === MEMBER_SESSION_KEY) {
         renderLanguageSwitcher();
         applyI18n();
         renderAllSections();
@@ -2146,7 +2220,8 @@
   </script>
 
   <!-- 호텔 상세 정보 모달 -->
-  <div id="hotelDetailModal" onclick="if(event.target===this) closeHotelDetailModal()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="hotelDetailModal" onclick="if(event.target===this) closeHotelDetailModal()"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-gradient-to-r from-[#0f2544] to-[#0d9488] text-white p-5 flex items-start justify-between gap-3">
         <div>
@@ -2157,7 +2232,8 @@
           <h3 id="hmName" class="text-lg font-black leading-snug"></h3>
           <div id="hmPrice" class="text-sm font-bold text-amber-300 mt-1"></div>
         </div>
-        <button type="button" onclick="closeHotelDetailModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0">✕</button>
+        <button type="button" onclick="closeHotelDetailModal()"
+          class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
       <div class="p-5 space-y-3 text-xs text-slate-700">
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -2184,14 +2260,229 @@
         </div>
       </div>
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <a id="hmOfficialLink" href="#" target="_blank" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700"></a>
+        <a id="hmOfficialLink" href="#" target="_blank"
+          class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700"></a>
         <div class="flex items-center gap-2">
-          <button id="hmCloseTextBtn" type="button" onclick="closeHotelDetailModal()" class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-700"></button>
-          <button id="hmSelectBtn" type="button" onclick="selectHotelFromModal()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-black text-white"></button>
+          <button id="hmCloseTextBtn" type="button" onclick="closeHotelDetailModal()"
+            class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-700"></button>
+          <button id="hmSelectBtn" type="button" onclick="selectHotelFromModal()"
+            class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-black text-white"></button>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- 회원 로그인 / 회원가입 모달 -->
+  <div id="authModal"
+    class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0f2544] to-[#163a5f] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="authModalTitle" class="font-black text-base">회원가입</h3>
+          <p id="authModalSub" class="text-[11px] text-amber-300 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeAuthModal()"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 font-bold text-sm">✕</button>
+      </div>
+      <form id="authModalForm" onsubmit="handleAuthSubmit(event)" class="p-5 space-y-3 text-xs">
+        <div id="authErrorBox"
+          class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-bold"></div>
+
+        <div>
+          <label id="lblAuthEmail" class="font-bold text-slate-700 block mb-1">이메일 (아이디) *</label>
+          <input type="email" id="authEmail" required autocomplete="email"
+            class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-teal-600">
+        </div>
+
+        <div id="authSignupFields" class="space-y-3 hidden">
+          <div>
+            <label id="lblAuthName" class="font-bold text-slate-700 block mb-1">성명 *</label>
+            <input type="text" id="authName" autocomplete="name"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-teal-600">
+          </div>
+          <div>
+            <label id="lblAuthPhone" class="font-bold text-slate-700 block mb-1">핸드폰 번호 *</label>
+            <input type="tel" id="authPhone" autocomplete="tel"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-teal-600">
+          </div>
+        </div>
+
+        <div>
+          <label id="lblAuthPw" class="font-bold text-slate-700 block mb-1">비밀번호 *</label>
+          <input type="password" id="authPw" required autocomplete="new-password"
+            class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-teal-600">
+        </div>
+
+        <div id="authPwConfirmWrap" class="hidden">
+          <label id="lblAuthPwConfirm" class="font-bold text-slate-700 block mb-1">비밀번호 확인 *</label>
+          <input type="password" id="authPwConfirm" autocomplete="new-password"
+            class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-teal-600">
+        </div>
+
+        <button id="btnAuthSubmit" type="submit"
+          class="w-full py-2.5 rounded-xl bg-[#0f2544] hover:bg-[#163a5f] text-white font-black text-sm shadow transition">
+          회원가입 완료
+        </button>
+
+        <div class="text-center pt-1">
+          <button id="btnAuthSwitch" type="button" onclick="toggleAuthMode()"
+            class="text-teal-700 hover:underline font-bold text-xs"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let currentAuthMode = 'signup';
+
+    function renderMemberHeader() {
+      const area = document.getElementById('memberHeaderArea');
+      if (!area) return;
+      const member = TourStore.getCurrentMember();
+      if (member) {
+        area.innerHTML = `
+          <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-md bg-white/10 border border-amber-400/50 text-[11px] font-bold text-amber-200 max-w-[140px] truncate" title="${member.email}">
+            👤 ${member.name}
+          </span>
+          <button type="button" onclick="handleMemberLogout()"
+            class="px-2.5 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-[11px] font-bold whitespace-nowrap">
+            ${getMemberText('btnLogout', currentLocale)}
+          </button>
+        `;
+      } else {
+        area.innerHTML = `
+          <button type="button" onclick="openAuthModal('login')"
+            class="px-2.5 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-[11px] font-bold border border-white/20 whitespace-nowrap">
+            ${getMemberText('btnLogin', currentLocale)}
+          </button>
+          <button type="button" onclick="openAuthModal('signup')"
+            class="px-2.5 py-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-black whitespace-nowrap">
+            ${getMemberText('btnSignup', currentLocale)}
+          </button>
+        `;
+      }
+    }
+
+    function openAuthModal(mode = 'signup') {
+      currentAuthMode = mode;
+      const modal = document.getElementById('authModal');
+      const form = document.getElementById('authModalForm');
+      if (form) form.reset();
+      hideAuthError();
+      syncAuthModalUI();
+      modal.classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function toggleAuthMode() {
+      currentAuthMode = currentAuthMode === 'signup' ? 'login' : 'signup';
+      hideAuthError();
+      syncAuthModalUI();
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authErrorBox');
+      box.innerText = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideAuthError() {
+      const box = document.getElementById('authErrorBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    function syncAuthModalUI() {
+      const isSignup = currentAuthMode === 'signup';
+      document.getElementById('authModalTitle').innerText = getMemberText(isSignup ? 'signupTitle' : 'loginTitle', currentLocale);
+      document.getElementById('authModalSub').innerText = getMemberText(isSignup ? 'signupSub' : 'loginSub', currentLocale);
+      document.getElementById('lblAuthEmail').innerText = getMemberText('emailLabel', currentLocale);
+      document.getElementById('authEmail').placeholder = getMemberText('emailPlaceholder', currentLocale);
+      document.getElementById('lblAuthPw').innerText = getMemberText('pwLabel', currentLocale);
+      document.getElementById('authPw').placeholder = getMemberText('pwPlaceholder', currentLocale);
+      document.getElementById('lblAuthPwConfirm').innerText = getMemberText('pwConfirmLabel', currentLocale);
+      document.getElementById('authPwConfirm').placeholder = getMemberText('pwConfirmPlaceholder', currentLocale);
+      document.getElementById('lblAuthName').innerText = getMemberText('nameLabel', currentLocale);
+      document.getElementById('authName').placeholder = getMemberText('namePlaceholder', currentLocale);
+      document.getElementById('lblAuthPhone').innerText = getMemberText('phoneLabel', currentLocale);
+      document.getElementById('authPhone').placeholder = getMemberText('phonePlaceholder', currentLocale);
+      document.getElementById('btnAuthSubmit').innerText = getMemberText(isSignup ? 'submitSignup' : 'submitLogin', currentLocale);
+      document.getElementById('btnAuthSwitch').innerText = getMemberText(isSignup ? 'switchToLogin' : 'switchToSignup', currentLocale);
+
+      document.getElementById('authSignupFields').classList.toggle('hidden', !isSignup);
+      document.getElementById('authPwConfirmWrap').classList.toggle('hidden', !isSignup);
+      document.getElementById('authName').required = isSignup;
+      document.getElementById('authPhone').required = isSignup;
+      document.getElementById('authPwConfirm').required = isSignup;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      hideAuthError();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPw').value;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailRegex.test(email)) {
+        return showAuthError(getMemberText('errEmail', currentLocale));
+      }
+
+      if (currentAuthMode === 'signup') {
+        const name = document.getElementById('authName').value.trim();
+        const phone = document.getElementById('authPhone').value.trim();
+        const pwConfirm = document.getElementById('authPwConfirm').value;
+
+        if (!name) return showAuthError(getMemberText('errName', currentLocale));
+        if (!phone || phone.replace(/[^0-9]/g, '').length < 8) {
+          return showAuthError(getMemberText('errPhone', currentLocale));
+        }
+        if (password.length < 6) return showAuthError(getMemberText('errPwLen', currentLocale));
+        if (password !== pwConfirm) return showAuthError(getMemberText('errPwMismatch', currentLocale));
+
+        const res = TourStore.registerMember({ email, password, name, phone });
+        if (!res.ok) return showAuthError(getMemberText(res.errorCode, currentLocale));
+
+        TourStore.dispatchAdminNotification('신규 회원가입', name, `이메일(ID): ${res.member.email} / 연락처: ${phone}`);
+        closeAuthModal();
+        renderMemberHeader();
+        autofillMemberForms();
+        showToast(getMemberText('msgSignupOk', currentLocale));
+      } else {
+        const res = TourStore.loginMember({ email, password });
+        if (!res.ok) return showAuthError(getMemberText(res.errorCode, currentLocale));
+
+        closeAuthModal();
+        renderMemberHeader();
+        autofillMemberForms();
+        showToast(`${res.member.name} — ${getMemberText('msgLoginOk', currentLocale)}`);
+      }
+    }
+
+    function handleMemberLogout() {
+      TourStore.logoutMember();
+      renderMemberHeader();
+      showToast(getMemberText('msgLogoutOk', currentLocale));
+    }
+
+    function autofillMemberForms() {
+      const member = TourStore.getCurrentMember();
+      if (!member) return;
+      const fillIfEmpty = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && !el.value.trim()) el.value = val;
+      };
+      fillIfEmpty('pkgCustName', member.name);
+      fillIfEmpty('pkgCustEmail', member.email);
+      fillIfEmpty('busCustName', member.name);
+      fillIfEmpty('busCustEmail', member.email);
+      fillIfEmpty('inqCustName', member.name);
+      fillIfEmpty('inqCustEmail', member.email);
+      fillIfEmpty('qnaName', member.name);
+      fillIfEmpty('qnaEmail', member.email);
+    }
+  </script>
 </body>
 
 </html>

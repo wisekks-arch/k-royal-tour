@@ -2029,6 +2029,26 @@ function getInitialDb() {
       { id: 'st_3', name: '김민수 가이드', role: '전담 투어 가이드', email: 'guide.kim@kroyaltour.kr', phone: '010-3456-7890', notifyBooking: false, notifyInquiry: false },
       { id: 'st_4', name: '박지훈 OP', role: '배차·현장 운영', email: 'op.park@kroyaltour.kr', phone: '010-4567-8901', notifyBooking: true, notifyInquiry: false }
     ],
+    members: [
+      {
+        id: 'MEM-1001',
+        email: 'hong@example.com',
+        passwordHash: hashMemberPassword('123456'),
+        name: '홍길동',
+        phone: '010-1234-5678',
+        status: 'active',
+        createdAt: '2026-11-20 09:30:00'
+      },
+      {
+        id: 'MEM-1002',
+        email: 'alice.kim@example.com',
+        passwordHash: hashMemberPassword('123456'),
+        name: 'Alice Kim',
+        phone: '010-9876-5432',
+        status: 'active',
+        createdAt: '2026-11-25 14:15:00'
+      }
+    ],
     kakaoConfig: {
       bizChannelId: '@kroyaltour',
       senderKey: 'KAKAO_BIZ_READY_KEY',
@@ -2209,11 +2229,113 @@ const FAQ_I18N_EXTRA = {
   return dbObj;
 }
 
+const MEMBER_SESSION_KEY = 'K_ROYAL_TOUR_MEMBER_SESSION';
+
+/**
+ * 회원 비밀번호를 단방향 해시 문자열로 변환합니다 (데모/로컬 저장용).
+ */
+function hashMemberPassword(raw) {
+  const str = `KRT_SALT_${String(raw || '')}`;
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 'h_' + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+
+const MEMBER_I18N = {
+  ko: {
+    btnLogin: '로그인',
+    btnSignup: '회원가입',
+    btnLogout: '로그아웃',
+    loginTitle: '회원 로그인',
+    loginSub: '이메일(아이디)과 비밀번호를 입력해 주세요.',
+    signupTitle: 'K-Royal Tour 회원가입',
+    signupSub: '이메일이 아이디로 사용되며, 비밀번호는 직접 설정하실 수 있습니다.',
+    emailLabel: '이메일 (아이디) *',
+    emailPlaceholder: 'example@email.com',
+    pwLabel: '비밀번호 *',
+    pwPlaceholder: '6자 이상 입력',
+    pwConfirmLabel: '비밀번호 확인 *',
+    pwConfirmPlaceholder: '비밀번호 재입력',
+    nameLabel: '성명 *',
+    namePlaceholder: '홍길동',
+    phoneLabel: '핸드폰 번호 *',
+    phonePlaceholder: '010-1234-5678',
+    submitLogin: '로그인하기',
+    submitSignup: '회원가입 완료',
+    switchToSignup: '아직 회원이 아니신가요? 회원가입',
+    switchToLogin: '이미 계정이 있으신가요? 로그인',
+    errEmail: '올바른 이메일 주소를 입력해 주세요.',
+    errPwLen: '비밀번호는 최소 6자 이상이어야 합니다.',
+    errPwMismatch: '비밀번호와 비밀번호 확인이 일치하지 않습니다.',
+    errName: '성명을 입력해 주세요.',
+    errPhone: '핸드폰 번호를 입력해 주세요.',
+    errDupEmail: '이미 가입된 이메일 주소입니다.',
+    errLoginFail: '이메일 또는 비밀번호가 올바르지 않습니다.',
+    errSuspended: '관리자에 의해 이용이 정지된 계정입니다.',
+    msgSignupOk: '회원가입이 완료되었습니다! 환영합니다.',
+    msgLoginOk: '로그인되었습니다.',
+    msgLogoutOk: '로그아웃되었습니다.'
+  },
+  en: {
+    btnLogin: 'Login',
+    btnSignup: 'Sign Up',
+    btnLogout: 'Logout',
+    loginTitle: 'Member Login',
+    loginSub: 'Enter your email (ID) and password.',
+    signupTitle: 'Create Account',
+    signupSub: 'Your email will be used as your login ID.',
+    emailLabel: 'Email (ID) *',
+    emailPlaceholder: 'example@email.com',
+    pwLabel: 'Password *',
+    pwPlaceholder: 'At least 6 characters',
+    pwConfirmLabel: 'Confirm Password *',
+    pwConfirmPlaceholder: 'Re-enter password',
+    nameLabel: 'Full Name *',
+    namePlaceholder: 'John Doe',
+    phoneLabel: 'Mobile Phone *',
+    phonePlaceholder: '+82-10-1234-5678',
+    submitLogin: 'Sign In',
+    submitSignup: 'Complete Sign Up',
+    switchToSignup: 'New here? Create an account',
+    switchToLogin: 'Already have an account? Sign in',
+    errEmail: 'Please enter a valid email address.',
+    errPwLen: 'Password must be at least 6 characters.',
+    errPwMismatch: 'Passwords do not match.',
+    errName: 'Please enter your full name.',
+    errPhone: 'Please enter your mobile phone number.',
+    errDupEmail: 'This email is already registered.',
+    errLoginFail: 'Invalid email or password.',
+    errSuspended: 'This account has been suspended by an administrator.',
+    msgSignupOk: 'Registration complete! Welcome.',
+    msgLoginOk: 'Signed in successfully.',
+    msgLogoutOk: 'Signed out.'
+  }
+};
+
+function getMemberText(key, locale) {
+  const dict = MEMBER_I18N[locale] || MEMBER_I18N.en;
+  return dict[key] || MEMBER_I18N.en[key] || MEMBER_I18N.ko[key] || key;
+}
+
 const TourStore = {
   getDb() {
     try {
       const raw = localStorage.getItem(DB_STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        // 기존 DB에 members 배열이 없는 경우 하위 호환 보정
+        if (!Array.isArray(parsed.members)) {
+          parsed.members = getInitialDb().members;
+          this.saveDb(parsed);
+        }
+        return parsed;
+      }
     } catch (e) {}
     const init = getInitialDb();
     this.saveDb(init);
@@ -2225,11 +2347,87 @@ const TourStore = {
   resetDb() {
     const init = getInitialDb();
     this.saveDb(init);
+    localStorage.removeItem(MEMBER_SESSION_KEY);
     return init;
   },
   getActiveLanguages() {
     const db = this.getDb();
     return (db.languages || LANGUAGE_CATALOG).filter(l => l.active);
+  },
+  /**
+   * 신규 회원가입 처리 (이메일 아이디, 비밀번호, 성명, 핸드폰번호)
+   */
+  registerMember({ email, password, name, phone }) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanName = String(name || '').trim();
+    const cleanPhone = String(phone || '').trim();
+    const db = this.getDb();
+
+    if (db.members.some(m => (m.email || '').toLowerCase() === cleanEmail)) {
+      return { ok: false, errorCode: 'errDupEmail' };
+    }
+
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const createdAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+    const newMember = {
+      id: `MEM-${Date.now().toString().slice(-6)}`,
+      email: cleanEmail,
+      passwordHash: hashMemberPassword(password),
+      name: cleanName,
+      phone: cleanPhone,
+      status: 'active',
+      createdAt
+    };
+
+    db.members.unshift(newMember);
+    this.saveDb(db);
+    this.setCurrentMemberSession(newMember);
+    return { ok: true, member: newMember };
+  },
+  /**
+   * 회원 로그인 검증 및 세션 저장
+   */
+  loginMember({ email, password }) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const db = this.getDb();
+    const member = db.members.find(m => (m.email || '').toLowerCase() === cleanEmail);
+    if (!member || member.passwordHash !== hashMemberPassword(password)) {
+      return { ok: false, errorCode: 'errLoginFail' };
+    }
+    if (member.status === 'suspended') {
+      return { ok: false, errorCode: 'errSuspended' };
+    }
+    this.setCurrentMemberSession(member);
+    return { ok: true, member };
+  },
+  setCurrentMemberSession(member) {
+    localStorage.setItem(MEMBER_SESSION_KEY, JSON.stringify({
+      id: member.id,
+      email: member.email,
+      name: member.name,
+      phone: member.phone
+    }));
+  },
+  getCurrentMember() {
+    try {
+      const raw = localStorage.getItem(MEMBER_SESSION_KEY);
+      if (!raw) return null;
+      const sess = JSON.parse(raw);
+      const db = this.getDb();
+      const found = db.members.find(m => m.id === sess.id && m.email === sess.email);
+      if (!found || found.status === 'suspended') {
+        localStorage.removeItem(MEMBER_SESSION_KEY);
+        return null;
+      }
+      return found;
+    } catch (e) {
+      return null;
+    }
+  },
+  logoutMember() {
+    localStorage.removeItem(MEMBER_SESSION_KEY);
   },
   /**
    * 실시간 직원 알림 통합 디스패처 (Email + 향후 Kakao Alimtalk 어댑터)
@@ -2242,7 +2440,9 @@ const TourStore = {
 
     const subject = isBooking
       ? `${customerName} 님의 예약이 접수되었습니다`
-      : `${customerName} 님의 문의가 접수되었습니다`;
+      : eventType === '신규 회원가입'
+        ? `${customerName} 님이 신규 회원가입 하였습니다`
+        : `${customerName} 님의 문의가 접수되었습니다`;
 
     const logEntry = {
       id: `NOTI-${Date.now().toString().slice(-5)}`,
