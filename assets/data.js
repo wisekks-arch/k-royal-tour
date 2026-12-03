@@ -2280,7 +2280,14 @@ const MEMBER_I18N = {
     errSuspended: '관리자에 의해 이용이 정지된 계정입니다.',
     msgSignupOk: '회원가입이 완료되었습니다! 환영합니다.',
     msgLoginOk: '로그인되었습니다.',
-    msgLogoutOk: '로그아웃되었습니다.'
+    msgLogoutOk: '로그아웃되었습니다.',
+    btnForgotPw: '비밀번호를 잊으셨나요? 비밀번호 찾기',
+    forgotTitle: '비밀번호 찾기 (임시 비밀번호 발급)',
+    forgotSub: '가입하신 이메일(아이디)을 입력하시면 임시 비밀번호를 이메일로 발송해 드립니다.',
+    submitForgot: '임시 비밀번호 발송하기',
+    backToLogin: '로그인 화면으로 돌아가기',
+    errEmailNotFound: '해당 이메일로 가입된 회원 정보를 찾을 수 없습니다.',
+    msgTempPwSent: '가입하신 이메일({email})로 임시 비밀번호가 발송되었습니다.'
   },
   en: {
     btnLogin: 'Login',
@@ -2314,7 +2321,14 @@ const MEMBER_I18N = {
     errSuspended: 'This account has been suspended by an administrator.',
     msgSignupOk: 'Registration complete! Welcome.',
     msgLoginOk: 'Signed in successfully.',
-    msgLogoutOk: 'Signed out.'
+    msgLogoutOk: 'Signed out.',
+    btnForgotPw: 'Forgot your password? Find Password',
+    forgotTitle: 'Reset Password (Temporary Password)',
+    forgotSub: 'Enter your registered email (ID) and we will send a temporary password.',
+    submitForgot: 'Send Temporary Password',
+    backToLogin: 'Back to Sign In',
+    errEmailNotFound: 'No account found with that email address.',
+    msgTempPwSent: 'A temporary password has been sent to {email}.'
   },
   vi: {
     btnLogin: 'Đăng nhập',
@@ -2348,7 +2362,14 @@ const MEMBER_I18N = {
     errSuspended: 'Tài khoản này đã bị quản trị viên tạm khóa.',
     msgSignupOk: 'Đăng ký thành công! Chào mừng quý khách.',
     msgLoginOk: 'Đăng nhập thành công.',
-    msgLogoutOk: 'Đã đăng xuất.'
+    msgLogoutOk: 'Đã đăng xuất.',
+    btnForgotPw: 'Quên mật khẩu? Tìm mật khẩu',
+    forgotTitle: 'Khôi phục mật khẩu (Mật khẩu tạm thời)',
+    forgotSub: 'Nhập email (ID) đã đăng ký để nhận mật khẩu tạm thời qua email.',
+    submitForgot: 'Gửi mật khẩu tạm thời',
+    backToLogin: 'Quay lại đăng nhập',
+    errEmailNotFound: 'Không tìm thấy tài khoản nào với email này.',
+    msgTempPwSent: 'Mật khẩu tạm thời đã được gửi đến {email}.'
   },
   ja: {
     btnLogin: 'ログイン',
@@ -2382,7 +2403,14 @@ const MEMBER_I18N = {
     errSuspended: '管理者により利用が停止されたアカウントです。',
     msgSignupOk: '会員登録が完了しました！ようこそ。',
     msgLoginOk: 'ログインしました。',
-    msgLogoutOk: 'ログアウトしました。'
+    msgLogoutOk: 'ログアウトしました。',
+    btnForgotPw: 'パスワードをお忘れですか？ パスワード再発行',
+    forgotTitle: 'パスワード再発行（仮パスワード）',
+    forgotSub: 'ご登録のメールアドレス（ID）を入力すると、仮パスワードを送信します。',
+    submitForgot: '仮パスワードを送信する',
+    backToLogin: 'ログイン画面に戻る',
+    errEmailNotFound: '該当するメールアドレスの会員情報が見つかりません。',
+    msgTempPwSent: 'ご登録のメール（{email}）へ仮パスワードを送信しました。'
   },
   zh: {
     btnLogin: '登录',
@@ -2416,7 +2444,14 @@ const MEMBER_I18N = {
     errSuspended: '该账号已被管理员停用。',
     msgSignupOk: '注册成功！欢迎加入。',
     msgLoginOk: '登录成功。',
-    msgLogoutOk: '已退出登录。'
+    msgLogoutOk: '已退出登录。',
+    btnForgotPw: '忘记密码？找回密码',
+    forgotTitle: '找回密码（发送临时密码）',
+    forgotSub: '请输入您注册的邮箱（账号），我们将向该邮箱发送临时密码。',
+    submitForgot: '发送临时密码',
+    backToLogin: '返回登录界面',
+    errEmailNotFound: '未找到使用该邮箱注册的会员信息。',
+    msgTempPwSent: '临时密码已发送至您的邮箱 ({email})。'
   },
   th: {
     btnLogin: 'เข้าสู่ระบบ',
@@ -2450,7 +2485,14 @@ const MEMBER_I18N = {
     errSuspended: 'บัญชีนี้ถูกระงับการใช้งานโดยผู้ดูแลระบบ',
     msgSignupOk: 'สมัครสมาชิกสำเร็จ! ยินดีต้อนรับ',
     msgLoginOk: 'เข้าสู่ระบบสำเร็จ',
-    msgLogoutOk: 'ออกจากระบบแล้ว'
+    msgLogoutOk: 'ออกจากระบบแล้ว',
+    btnForgotPw: 'ลืมรหัสผ่านใช่หรือไม่? กู้คืนรหัสผ่าน',
+    forgotTitle: 'กู้คืนรหัสผ่าน (รหัสผ่านชั่วคราว)',
+    forgotSub: 'กรอกอีเมล (ID) ที่ลงทะเบียนไว้เพื่อรับรหัสผ่านชั่วคราวทางอีเมล',
+    submitForgot: 'ส่งรหัสผ่านชั่วคราว',
+    backToLogin: 'กลับไปหน้าเข้าสู่ระบบ',
+    errEmailNotFound: 'ไม่พบข้อมูลสมาชิกที่ลงทะเบียนด้วยอีเมลนี้',
+    msgTempPwSent: 'ส่งรหัสผ่านชั่วคราวไปยัง {email} เรียบร้อยแล้ว'
   },
   mn: {
     btnLogin: 'Нэвтрэх',
@@ -2484,7 +2526,14 @@ const MEMBER_I18N = {
     errSuspended: 'Админ энэ бүртгэлийг түр хаасан байна.',
     msgSignupOk: 'Бүртгэл амжилттай! Тавтай морилно уу.',
     msgLoginOk: 'Амжилттай нэвтэрлээ.',
-    msgLogoutOk: 'Системээс гарлаа.'
+    msgLogoutOk: 'Системээс гарлаа.',
+    btnForgotPw: 'Нууц үгээ мартсан уу? Нууц үг сэргээх',
+    forgotTitle: 'Нууц үг сэргээх (Түр нууц үг)',
+    forgotSub: 'Бүртгэлтэй и-мэйл (ID) хаягаа оруулбал түр нууц үг илгээнэ.',
+    submitForgot: 'Түр нууц үг илгээх',
+    backToLogin: 'Нэвтрэх хэсэг рүү буцах',
+    errEmailNotFound: 'Энэ и-мэйл хаягаар бүртгэлтэй гишүүн олдсонгүй.',
+    msgTempPwSent: 'Таны {email} и-мэйл рүү түр нууц үг илгээгдлээ.'
   },
   ru: {
     btnLogin: 'Войти',
@@ -2518,7 +2567,14 @@ const MEMBER_I18N = {
     errSuspended: 'Этот аккаунт заблокирован администратором.',
     msgSignupOk: 'Регистрация завершена! Добро пожаловать.',
     msgLoginOk: 'Вход выполнен успешно.',
-    msgLogoutOk: 'Вы вышли из системы.'
+    msgLogoutOk: 'Вы вышли из системы.',
+    btnForgotPw: 'Забыли пароль? Восстановить пароль',
+    forgotTitle: 'Восстановление пароля',
+    forgotSub: 'Введите ваш зарегистрированный email (логин), чтобы получить временный пароль.',
+    submitForgot: 'Отправить временный пароль',
+    backToLogin: 'Вернуться ко входу',
+    errEmailNotFound: 'Аккаунт с таким email не найден.',
+    msgTempPwSent: 'Временный пароль отправлен на ваш email ({email}).'
   },
   tl: {
     btnLogin: 'Mag-login',
@@ -2552,7 +2608,14 @@ const MEMBER_I18N = {
     errSuspended: 'Sinuspinde ng administrator ang account na ito.',
     msgSignupOk: 'Tapos na ang pagpaparehistro! Maligayang pagdating.',
     msgLoginOk: 'Matagumpay na naka-sign in.',
-    msgLogoutOk: 'Naka-sign out na.'
+    msgLogoutOk: 'Naka-sign out na.',
+    btnForgotPw: 'Nakalimutan ang password? Hanapin ang Password',
+    forgotTitle: 'I-reset ang Password (Temporary Password)',
+    forgotSub: 'Ilagay ang iyong rehistradong email (ID) upang makatanggap ng temporary password.',
+    submitForgot: 'Ipadala ang Temporary Password',
+    backToLogin: 'Bumalik sa Mag-sign In',
+    errEmailNotFound: 'Walang nahanap na account gamit ang email na ito.',
+    msgTempPwSent: 'Naipadala na ang temporary password sa {email}.'
   }
 };
 
@@ -2666,6 +2729,43 @@ const TourStore = {
   },
   logoutMember() {
     localStorage.removeItem(MEMBER_SESSION_KEY);
+  },
+  /**
+   * 비밀번호 찾기: 가입된 이메일(아이디) 확인 후 임시 비밀번호 발급 및 발송 로그 기록
+   */
+  resetPasswordByEmail(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const db = this.getDb();
+    const member = (db.members || []).find(m => (m.email || '').toLowerCase() === cleanEmail);
+    if (!member) {
+      return { ok: false, errorCode: 'errEmailNotFound' };
+    }
+    if (member.status === 'suspended') {
+      return { ok: false, errorCode: 'errSuspended' };
+    }
+
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let tempPassword = '';
+    for (let i = 0; i < 8; i++) {
+      tempPassword += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    member.passwordHash = hashMemberPassword(tempPassword);
+    if (!Array.isArray(db.notificationLogs)) db.notificationLogs = [];
+    db.notificationLogs.unshift({
+      id: `NOTI-${Date.now().toString().slice(-5)}`,
+      time: new Date().toLocaleString('ko-KR'),
+      eventType: '임시 비밀번호 발송',
+      recipientName: member.name,
+      recipientEmails: member.email,
+      subject: `[K-Royal Tour] ${member.name} 님 임시 비밀번호 안내`,
+      channel: 'Email (즉시 발송)',
+      status: '발송 성공',
+      previewBody: `수신 이메일(ID): ${member.email} / 임시 비밀번호 발급 완료 (로그인 후 사용 가능)`
+    });
+
+    this.saveDb(db);
+    return { ok: true, email: member.email, name: member.name, tempPassword };
   },
   /**
    * 실시간 직원 알림 통합 디스패처 (Email + 향후 Kakao Alimtalk 어댑터)

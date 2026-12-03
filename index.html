@@ -997,7 +997,7 @@
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-slate-900 text-white text-xs font-bold shadow-2xl border border-amber-400">
   </div>
 
-  <script src="assets/data.js?v=20261202_04"></script>
+  <script src="assets/data.js?v=20261203_01"></script>
   <script>
     let currentLocale = localStorage.getItem('kroyal_locale') || 'ko';
     let selectedPkgId = 'busan';
@@ -2291,6 +2291,8 @@
       <form id="authModalForm" onsubmit="handleAuthSubmit(event)" class="p-5 space-y-3 text-xs">
         <div id="authErrorBox"
           class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-bold"></div>
+        <div id="authSuccessBox"
+          class="hidden p-3 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 font-bold leading-relaxed"></div>
 
         <div>
           <label id="lblAuthEmail" class="font-bold text-slate-700 block mb-1">이메일 (아이디) *</label>
@@ -2311,7 +2313,7 @@
           </div>
         </div>
 
-        <div>
+        <div id="authPwWrap">
           <label id="lblAuthPw" class="font-bold text-slate-700 block mb-1">비밀번호 *</label>
           <input type="password" id="authPw" required autocomplete="new-password"
             class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-teal-600">
@@ -2327,6 +2329,11 @@
           class="w-full py-2.5 rounded-xl bg-[#0f2544] hover:bg-[#163a5f] text-white font-black text-sm shadow transition">
           회원가입 완료
         </button>
+
+        <div id="authForgotBtnWrap" class="hidden text-right">
+          <button id="btnAuthForgot" type="button" onclick="openForgotPwMode()"
+            class="text-slate-500 hover:text-[#0f2544] hover:underline font-semibold text-[11px]"></button>
+        </div>
 
         <div class="text-center pt-1">
           <button id="btnAuthSwitch" type="button" onclick="toggleAuthMode()"
@@ -2372,7 +2379,7 @@
       const modal = document.getElementById('authModal');
       const form = document.getElementById('authModalForm');
       if (form) form.reset();
-      hideAuthError();
+      hideAuthMessages();
       syncAuthModalUI();
       modal.classList.remove('hidden');
     }
@@ -2382,8 +2389,19 @@
     }
 
     function toggleAuthMode() {
-      currentAuthMode = currentAuthMode === 'signup' ? 'login' : 'signup';
-      hideAuthError();
+      if (currentAuthMode === 'forgot') {
+        currentAuthMode = 'login';
+      } else {
+        currentAuthMode = currentAuthMode === 'signup' ? 'login' : 'signup';
+      }
+      hideAuthMessages();
+      syncAuthModalUI();
+    }
+
+    function openForgotPwMode() {
+      currentAuthMode = 'forgot';
+      hideAuthMessages();
+      document.getElementById('authPw').value = '';
       syncAuthModalUI();
     }
 
@@ -2393,15 +2411,31 @@
       box.classList.remove('hidden');
     }
 
-    function hideAuthError() {
-      const box = document.getElementById('authErrorBox');
-      if (box) box.classList.add('hidden');
+    function showAuthSuccess(htmlMsg) {
+      const box = document.getElementById('authSuccessBox');
+      box.innerHTML = htmlMsg;
+      box.classList.remove('hidden');
+    }
+
+    function hideAuthMessages() {
+      const errBox = document.getElementById('authErrorBox');
+      const okBox = document.getElementById('authSuccessBox');
+      if (errBox) errBox.classList.add('hidden');
+      if (okBox) okBox.classList.add('hidden');
     }
 
     function syncAuthModalUI() {
       const isSignup = currentAuthMode === 'signup';
-      document.getElementById('authModalTitle').innerText = getMemberText(isSignup ? 'signupTitle' : 'loginTitle', currentLocale);
-      document.getElementById('authModalSub').innerText = getMemberText(isSignup ? 'signupSub' : 'loginSub', currentLocale);
+      const isLogin = currentAuthMode === 'login';
+      const isForgot = currentAuthMode === 'forgot';
+
+      const titleKey = isSignup ? 'signupTitle' : (isForgot ? 'forgotTitle' : 'loginTitle');
+      const subKey = isSignup ? 'signupSub' : (isForgot ? 'forgotSub' : 'loginSub');
+      const submitKey = isSignup ? 'submitSignup' : (isForgot ? 'submitForgot' : 'submitLogin');
+      const switchKey = isSignup ? 'switchToLogin' : (isForgot ? 'backToLogin' : 'switchToSignup');
+
+      document.getElementById('authModalTitle').innerText = getMemberText(titleKey, currentLocale);
+      document.getElementById('authModalSub').innerText = getMemberText(subKey, currentLocale);
       document.getElementById('lblAuthEmail').innerText = getMemberText('emailLabel', currentLocale);
       document.getElementById('authEmail').placeholder = getMemberText('emailPlaceholder', currentLocale);
       document.getElementById('lblAuthPw').innerText = getMemberText('pwLabel', currentLocale);
@@ -2412,11 +2446,16 @@
       document.getElementById('authName').placeholder = getMemberText('namePlaceholder', currentLocale);
       document.getElementById('lblAuthPhone').innerText = getMemberText('phoneLabel', currentLocale);
       document.getElementById('authPhone').placeholder = getMemberText('phonePlaceholder', currentLocale);
-      document.getElementById('btnAuthSubmit').innerText = getMemberText(isSignup ? 'submitSignup' : 'submitLogin', currentLocale);
-      document.getElementById('btnAuthSwitch').innerText = getMemberText(isSignup ? 'switchToLogin' : 'switchToSignup', currentLocale);
+      document.getElementById('btnAuthSubmit').innerText = getMemberText(submitKey, currentLocale);
+      document.getElementById('btnAuthSwitch').innerText = getMemberText(switchKey, currentLocale);
+      document.getElementById('btnAuthForgot').innerText = getMemberText('btnForgotPw', currentLocale);
 
       document.getElementById('authSignupFields').classList.toggle('hidden', !isSignup);
+      document.getElementById('authPwWrap').classList.toggle('hidden', isForgot);
       document.getElementById('authPwConfirmWrap').classList.toggle('hidden', !isSignup);
+      document.getElementById('authForgotBtnWrap').classList.toggle('hidden', !isLogin);
+
+      document.getElementById('authPw').required = !isForgot;
       document.getElementById('authName').required = isSignup;
       document.getElementById('authPhone').required = isSignup;
       document.getElementById('authPwConfirm').required = isSignup;
@@ -2424,13 +2463,28 @@
 
     function handleAuthSubmit(e) {
       e.preventDefault();
-      hideAuthError();
+      hideAuthMessages();
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPw').value;
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailRegex.test(email)) {
         return showAuthError(getMemberText('errEmail', currentLocale));
+      }
+
+      if (currentAuthMode === 'forgot') {
+        const res = TourStore.resetPasswordByEmail(email);
+        if (!res.ok) return showAuthError(getMemberText(res.errorCode, currentLocale));
+
+        const sentMsg = getMemberText('msgTempPwSent', currentLocale).replace('{email}', res.email);
+        showAuthSuccess(`
+          <div>📧 ${sentMsg}</div>
+          <div class="mt-2 px-2.5 py-1.5 rounded bg-white border border-teal-300 font-mono text-xs text-slate-900 select-all">
+            TEMP PW: <strong>${res.tempPassword}</strong>
+          </div>
+        `);
+        showToast(sentMsg);
+        return;
       }
 
       if (currentAuthMode === 'signup') {
