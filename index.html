@@ -997,8 +997,7 @@
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-slate-900 text-white text-xs font-bold shadow-2xl border border-amber-400">
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="assets/data.js?v=20261203_04"></script>
+  <script src="assets/data.js?v=20261203_05"></script>
   <script>
     let currentLocale = localStorage.getItem('kroyal_locale') || 'ko';
     let selectedPkgId = 'busan';
@@ -2479,41 +2478,33 @@
 
         const sentMsg = getMemberText('msgTempPwSent', currentLocale).replace('{email}', res.email);
         const db = TourStore.getDb();
-        const cfg = db.emailjsConfig || {};
-        const serviceId = cfg.serviceId || 'service_pfu614s';
-        const templateId = cfg.templateId || 'template_9f4s4yj';
-        const publicKey = cfg.publicKey || 'Rv3IG6kBZ9wVhX90D';
-        const templateParams = {
-          to_email: res.email,
-          to_name: res.name,
-          temp_password: res.tempPassword
-        };
+        const smtpCfg = db.smtpConfig || {};
+        const apiBase = (smtpCfg.apiBaseUrl || 'http://localhost:3005').replace(/\/+$/, '');
 
         const submitBtn = document.getElementById('btnAuthSubmit');
         submitBtn.disabled = true;
 
-        const sendPromise = window.emailjs
-          ? emailjs.send(serviceId, templateId, templateParams, { publicKey })
-          : fetch('https://api.emailjs.com/api/v1.0/email/send', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                service_id: serviceId,
-                template_id: templateId,
-                user_id: publicKey,
-                template_params: templateParams
-              })
-            }).then(r => {
-              if (!r.ok) return r.text().then(t => { throw new Error(t || `HTTP ${r.status}`); });
-            });
-
-        sendPromise
-          .then(() => {
+        fetch(`${apiBase}/api/smtp/send-temp-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            toEmail: res.email,
+            toName: res.name,
+            tempPassword: res.tempPassword,
+            locale: currentLocale,
+            smtpConfig: smtpCfg
+          })
+        })
+          .then(r => r.json().then(data => ({ ok: r.ok, data })))
+          .then(({ ok, data }) => {
+            if (!ok || !data.ok) {
+              throw new Error((data && data.error) || 'SMTP 서버 응답 오류');
+            }
             showAuthSuccess(`<div>📧 ${sentMsg}</div>`);
             showToast(sentMsg);
           })
           .catch((err) => {
-            showAuthError(`⚠️ 이메일 발송 실패: ${(err && err.text) || err.message || 'Unknown error'}`);
+            showAuthError(`⚠️ SMTP 메일 발송 실패: ${err.message || '서버 연결 실패 (start-smtp.bat 실행 여부를 확인해 주세요)'}`);
           })
           .finally(() => {
             submitBtn.disabled = false;
