@@ -2056,6 +2056,11 @@ function getInitialDb() {
       inquiryTplCode: 'TPL_INQUIRY_002',
       status: '연동 준비완료 (향후 활성화 예정)'
     },
+    emailjsConfig: {
+      serviceId: 'service_pfu614s',
+      templateId: 'template_9f4s4yj',
+      publicKey: 'Rv3IG6kBZ9wVhX90D'
+    },
     notificationLogs: [
       {
         id: 'NOTI-001',
@@ -2634,6 +2639,25 @@ const TourStore = {
         if (!Array.isArray(parsed.members)) {
           parsed.members = getInitialDb().members;
           this.saveDb(parsed);
+        }
+        if (!parsed.emailjsConfig) {
+          parsed.emailjsConfig = { serviceId: 'service_pfu614s', templateId: 'template_9f4s4yj', publicKey: 'Rv3IG6kBZ9wVhX90D' };
+          this.saveDb(parsed);
+        } else {
+          let changed = false;
+          if (!parsed.emailjsConfig.serviceId || parsed.emailjsConfig.serviceId === 'service_kibnv83') {
+            parsed.emailjsConfig.serviceId = 'service_pfu614s';
+            changed = true;
+          }
+          if (!parsed.emailjsConfig.templateId) {
+            parsed.emailjsConfig.templateId = 'template_9f4s4yj';
+            changed = true;
+          }
+          if (!parsed.emailjsConfig.publicKey) {
+            parsed.emailjsConfig.publicKey = 'Rv3IG6kBZ9wVhX90D';
+            changed = true;
+          }
+          if (changed) this.saveDb(parsed);
         }
         return parsed;
       }

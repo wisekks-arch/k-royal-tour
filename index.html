@@ -997,7 +997,8 @@
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-slate-900 text-white text-xs font-bold shadow-2xl border border-amber-400">
   </div>
 
-  <script src="assets/data.js?v=20261203_01"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="assets/data.js?v=20261203_04"></script>
   <script>
     let currentLocale = localStorage.getItem('kroyal_locale') || 'ko';
     let selectedPkgId = 'busan';
@@ -2477,13 +2478,36 @@
         if (!res.ok) return showAuthError(getMemberText(res.errorCode, currentLocale));
 
         const sentMsg = getMemberText('msgTempPwSent', currentLocale).replace('{email}', res.email);
-        showAuthSuccess(`
-          <div>📧 ${sentMsg}</div>
-          <div class="mt-2 px-2.5 py-1.5 rounded bg-white border border-teal-300 font-mono text-xs text-slate-900 select-all">
-            TEMP PW: <strong>${res.tempPassword}</strong>
-          </div>
-        `);
-        showToast(sentMsg);
+        const db = TourStore.getDb();
+        const cfg = db.emailjsConfig || {};
+
+        if (window.emailjs && cfg.serviceId && cfg.templateId && cfg.publicKey) {
+          const submitBtn = document.getElementById('btnAuthSubmit');
+          submitBtn.disabled = true;
+          emailjs.send(cfg.serviceId, cfg.templateId, {
+            to_email: res.email,
+            to_name: res.name,
+            temp_password: res.tempPassword
+          }, { publicKey: cfg.publicKey })
+            .then(() => {
+              showAuthSuccess(`<div>📧 ${sentMsg}</div>`);
+              showToast(sentMsg);
+            })
+            .catch((err) => {
+              showAuthError(`⚠️ EmailJS 발송 오류: ${(err && err.text) || err.message || 'Unknown error'}`);
+            })
+            .finally(() => {
+              submitBtn.disabled = false;
+            });
+        } else {
+          showAuthSuccess(`
+            <div>📧 ${sentMsg}</div>
+            <div class="mt-2 px-2.5 py-1.5 rounded bg-white border border-teal-300 font-mono text-xs text-slate-900 select-all">
+              TEMP PW: <strong>${res.tempPassword}</strong>
+            </div>
+          `);
+          showToast(sentMsg);
+        }
         return;
       }
 
