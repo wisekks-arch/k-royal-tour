@@ -184,7 +184,7 @@
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- 1. 한국 전통 창호문살 오프닝 인트로 -->
   <div id="hanokIntroOverlay">
@@ -252,30 +252,30 @@
   <!-- 2. 상단 글로벌 헤더 & 7대 메뉴 & 동적 다국어 스위처 -->
   <header class="sticky top-0 z-40 bg-[#0f2544] text-white shadow-lg border-b-2 border-[#d4af37]/60">
     <div class="max-w-7xl mx-auto px-4">
-      <!-- 1단: 브랜드 로고 & 우측 언어 선택기 / 관리자 바로가기 (언어 길이와 무관하게 항상 고정 표시) -->
-      <div class="flex items-center justify-between min-h-[3.5rem] py-1.5 gap-2">
+      <!-- 1단: 브랜드 로고 & 우측 언어 선택기 / 관리자 바로가기 (모바일에서도 가로 넘침 없이 반응형 배치) -->
+      <div class="flex flex-wrap items-center justify-between min-h-[3.5rem] py-2 gap-2">
         <!-- 브랜드 로고 -->
-        <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="navigateMenu('attractions')">
+        <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="navigateMenu('attractions')">
           <div
-            class="w-9 h-9 rounded-lg bg-gradient-to-br from-teal-500 to-amber-400 flex items-center justify-center font-black text-slate-900 shadow">
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-teal-500 to-amber-400 flex items-center justify-center font-black text-slate-900 shadow">
             K</div>
           <div>
-            <div id="uiBrandName" class="font-black text-base tracking-tight leading-none">K-Royal Tour</div>
-            <div id="uiBrandSub" class="text-[10px] text-amber-300 mt-0.5">Korea Premium Inbound</div>
+            <div id="uiBrandName" class="font-black text-sm sm:text-base tracking-tight leading-none">K-Royal Tour</div>
+            <div id="uiBrandSub" class="text-[9px] sm:text-[10px] text-amber-300 mt-0.5">Korea Premium Inbound</div>
           </div>
         </div>
 
-        <!-- 우측 언어 스위처 & 관리자/모바일 바로가기 -->
-        <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+        <!-- 우측 언어 스위처 & 회원/관리자 바로가기 -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
           <button onclick="replayIntro()" id="btnReplayIntro"
             class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-[11px] font-semibold border border-white/20 max-w-[190px] truncate">
             🏮 인트로 다시보기
           </button>
           <select id="langSwitcher" onchange="changeLocale(this.value)"
-            class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1.5 rounded-md border border-amber-400/70 cursor-pointer shrink-0"></select>
-          <div id="memberHeaderArea" class="flex items-center gap-1.5 shrink-0"></div>
+            class="bg-slate-800 text-white text-[11px] sm:text-xs font-bold px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md border border-amber-400/70 cursor-pointer max-w-[115px] sm:max-w-none"></select>
+          <div id="memberHeaderArea" class="flex items-center gap-1 sm:gap-1.5"></div>
           <a href="admin.html" id="linkAdmin"
-            class="px-2.5 py-1.5 rounded-md bg-teal-600 hover:bg-teal-500 text-[11px] font-bold whitespace-nowrap">Admin</a>
+            class="hidden px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md bg-teal-600 hover:bg-teal-500 text-[11px] font-bold whitespace-nowrap">Admin</a>
           <a href="m-expense.html" id="linkMobileExp"
             class="hidden md:inline-flex px-2.5 py-1.5 rounded-md bg-orange-500 hover:bg-orange-400 text-[11px] font-bold whitespace-nowrap">/m/expense</a>
         </div>
@@ -985,7 +985,7 @@
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-2">
       <div data-i18n="footerDesc">© 2026 K-Royal Inbound Tour. All rights reserved. | 멀티 공항(ICN/PUS) 인바운드 전문</div>
       <div class="flex gap-4">
-        <a data-i18n="footerAdmin" href="admin.html" class="text-amber-300 hover:underline">PC 통합 관리자 (/admin)</a>
+        <a id="footerAdminLink" data-i18n="footerAdmin" href="admin.html" class="hidden text-amber-300 hover:underline">PC 통합 관리자 (/admin)</a>
         <a data-i18n="footerMobile" href="m-expense.html" class="text-teal-300 hover:underline">현장 진행자 모바일 비용등록
           (/m/expense)</a>
       </div>
@@ -997,7 +997,7 @@
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-slate-900 text-white text-xs font-bold shadow-2xl border border-amber-400">
   </div>
 
-  <script src="assets/data.js?v=20261203_06"></script>
+  <script src="assets/data.js?v=20261203_07"></script>
   <script>
     let currentLocale = localStorage.getItem('kroyal_locale') || 'ko';
     let selectedPkgId = 'busan';
@@ -2346,28 +2346,37 @@
   <script>
     let currentAuthMode = 'signup';
 
+    const SUPER_ADMIN_EMAILS = ['wisekks@gmail.com', 'kks@do-best.co.kr'];
+
     function renderMemberHeader() {
       const area = document.getElementById('memberHeaderArea');
       if (!area) return;
       const member = TourStore.getCurrentMember();
+      const isSuperAdmin = !!(member && SUPER_ADMIN_EMAILS.includes((member.email || '').toLowerCase()));
+
+      const linkAdmin = document.getElementById('linkAdmin');
+      const footerAdmin = document.getElementById('footerAdminLink');
+      if (linkAdmin) linkAdmin.classList.toggle('hidden', !isSuperAdmin);
+      if (footerAdmin) footerAdmin.classList.toggle('hidden', !isSuperAdmin);
+
       if (member) {
         area.innerHTML = `
-          <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-md bg-white/10 border border-amber-400/50 text-[11px] font-bold text-amber-200 max-w-[140px] truncate" title="${member.email}">
+          <span class="hidden sm:inline-flex items-center px-2 py-1 rounded-md bg-white/10 border border-amber-400/50 text-[11px] font-bold text-amber-200 max-w-[130px] truncate" title="${member.email}">
             👤 ${member.name}
           </span>
           <button type="button" onclick="handleMemberLogout()"
-            class="px-2.5 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-[11px] font-bold whitespace-nowrap">
+            class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-[11px] font-bold whitespace-nowrap">
             ${getMemberText('btnLogout', currentLocale)}
           </button>
         `;
       } else {
         area.innerHTML = `
           <button type="button" onclick="openAuthModal('login')"
-            class="px-2.5 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-[11px] font-bold border border-white/20 whitespace-nowrap">
+            class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-[11px] font-bold border border-white/20 whitespace-nowrap">
             ${getMemberText('btnLogin', currentLocale)}
           </button>
           <button type="button" onclick="openAuthModal('signup')"
-            class="px-2.5 py-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-black whitespace-nowrap">
+            class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-black whitespace-nowrap">
             ${getMemberText('btnSignup', currentLocale)}
           </button>
         `;
@@ -2492,6 +2501,7 @@
             toName: res.name,
             tempPassword: res.tempPassword,
             locale: currentLocale,
+            siteUrl: window.location.href.startsWith('http') ? window.location.href : 'https://wisekks-arch.github.io/k-royal-tour/index.html',
             smtpConfig: smtpCfg
           })
         })

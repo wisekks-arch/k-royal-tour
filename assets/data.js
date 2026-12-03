@@ -2076,12 +2076,12 @@ function getInitialDb() {
     },
     smtpConfig: {
       apiBaseUrl: 'http://localhost:3005',
-      provider: 'naver',
-      host: 'smtp.naver.com',
+      provider: 'daum',
+      host: 'smtp.daum.net',
       port: 465,
-      user: '',
-      password: '',
-      fromEmail: '',
+      user: 'kwangsoo-kim@daum.net',
+      password: 'tyyxtfcjjtuyyhbl',
+      fromEmail: 'kwangsoo-kim@daum.net',
       fromName: 'K-Royal Tour'
     },
     notificationLogs: [
@@ -2666,6 +2666,17 @@ const TourStore = {
         if (!parsed.smtpConfig) {
           parsed.smtpConfig = getInitialDb().smtpConfig;
           this.saveDb(parsed);
+        }
+        // 지정 SMTP 기본 설정 1회 마이그레이션 (호스트/계정 불일치 및 미설정 보정)
+        const smtpMigKey = 'K_ROYAL_TOUR_SMTP_MIG_20261203';
+        if (!localStorage.getItem(smtpMigKey)) {
+          const defSmtp = getInitialDb().smtpConfig;
+          const cur = parsed.smtpConfig || {};
+          if (!cur.user || !cur.password || (cur.host === 'smtp.naver.com' && (cur.user || '').includes('@gmail.com'))) {
+            parsed.smtpConfig = defSmtp;
+            this.saveDb(parsed);
+          }
+          localStorage.setItem(smtpMigKey, '1');
         }
         // 지정 회원 비밀번호 1회 일괄 변경 마이그레이션
         const migKey = 'K_ROYAL_TOUR_PW_MIG_20261203';

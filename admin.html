@@ -81,7 +81,7 @@
     class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-teal-400">
   </div>
 
-  <script src="assets/data.js?v=20261203_06"></script>
+  <script src="assets/data.js?v=20261203_07"></script>
   <script>
     let currentAdminTab = 1;
 
@@ -454,25 +454,31 @@
               <div class="p-4 rounded-xl border border-teal-300 bg-teal-50/40">
                 <h3 class="font-bold text-sm mb-2">📧 네이버 · Gmail · 다음 실제 SMTP 메일 발송 설정</h3>
                 <div class="grid grid-cols-3 gap-1.5 mb-3 text-xs">
-                  <button type="button" onclick="selectSmtpPreset('naver')" class="px-2 py-2 rounded-lg border font-bold ${((db.smtpConfig && db.smtpConfig.provider) || 'naver') === 'naver' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 hover:bg-slate-50'}">
+                  <button type="button" onclick="selectSmtpPreset('naver')" class="px-2 py-2 rounded-lg border font-bold ${(db.smtpConfig && db.smtpConfig.provider) === 'naver' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 hover:bg-slate-50'}">
                     🟢 네이버<br><span class="text-[10px] font-normal opacity-80">smtp.naver.com:465</span>
                   </button>
                   <button type="button" onclick="selectSmtpPreset('gmail')" class="px-2 py-2 rounded-lg border font-bold ${(db.smtpConfig && db.smtpConfig.provider) === 'gmail' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 hover:bg-slate-50'}">
                     🔴 Gmail<br><span class="text-[10px] font-normal opacity-80">smtp.gmail.com:465</span>
                   </button>
-                  <button type="button" onclick="selectSmtpPreset('daum')" class="px-2 py-2 rounded-lg border font-bold ${(db.smtpConfig && db.smtpConfig.provider) === 'daum' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 hover:bg-slate-50'}">
+                  <button type="button" onclick="selectSmtpPreset('daum')" class="px-2 py-2 rounded-lg border font-bold ${((db.smtpConfig && db.smtpConfig.provider) || 'daum') === 'daum' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700 hover:bg-slate-50'}">
                     🟡 다음<br><span class="text-[10px] font-normal opacity-80">smtp.daum.net:465</span>
                   </button>
                 </div>
                 <div class="space-y-2 text-xs">
-                  <div><label class="font-bold block mb-0.5">SMTP 백엔드 서버 URL *</label><input id="smtpApiUrl" value="${(db.smtpConfig && db.smtpConfig.apiBaseUrl) || 'http://localhost:3005'}" placeholder="http://localhost:3005" class="border rounded px-2 py-1.5 bg-white w-full font-mono"></div>
+                  <div><label class="font-bold block mb-0.5">SMTP 백엔드 서버 URL *</label><input id="smtpApiUrl" autocomplete="off" value="${(db.smtpConfig && db.smtpConfig.apiBaseUrl) || 'http://localhost:3005'}" placeholder="http://localhost:3005" class="border rounded px-2 py-1.5 bg-white w-full font-mono"></div>
                   <div class="grid grid-cols-3 gap-2">
-                    <div class="col-span-2"><label class="font-bold block mb-0.5">SMTP 호스트 *</label><input id="smtpHost" value="${(db.smtpConfig && db.smtpConfig.host) || 'smtp.naver.com'}" class="border rounded px-2 py-1.5 bg-white w-full font-mono"></div>
+                    <div class="col-span-2"><label class="font-bold block mb-0.5">SMTP 호스트 *</label><input id="smtpHost" autocomplete="off" value="${(db.smtpConfig && db.smtpConfig.host) || 'smtp.daum.net'}" class="border rounded px-2 py-1.5 bg-white w-full font-mono"></div>
                     <div><label class="font-bold block mb-0.5">포트 *</label><input id="smtpPort" type="number" value="${(db.smtpConfig && db.smtpConfig.port) || 465}" class="border rounded px-2 py-1.5 bg-white w-full font-mono"></div>
                   </div>
                   <div class="grid grid-cols-2 gap-2">
-                    <div><label class="font-bold block mb-0.5">발송 계정 (아이디/이메일) *</label><input id="smtpUser" value="${(db.smtpConfig && db.smtpConfig.user) || ''}" placeholder="id@naver.com" class="border rounded px-2 py-1.5 bg-white w-full"></div>
-                    <div><label class="font-bold block mb-0.5">앱 비밀번호 *</label><input id="smtpPass" type="password" value="${(db.smtpConfig && db.smtpConfig.password) || ''}" placeholder="16자리 앱 비밀번호" class="border rounded px-2 py-1.5 bg-white w-full"></div>
+                    <div><label class="font-bold block mb-0.5">발송 계정 (아이디/이메일) *</label><input id="smtpUser" autocomplete="off" value="${(db.smtpConfig && db.smtpConfig.user) || 'kwangsoo-kim@daum.net'}" placeholder="id@daum.net" class="border rounded px-2 py-1.5 bg-white w-full"></div>
+                    <div>
+                      <label class="font-bold block mb-0.5">앱 비밀번호 (비밀키) *</label>
+                      <div class="flex items-center gap-1">
+                        <input id="smtpPass" type="password" autocomplete="new-password" value="${(db.smtpConfig && db.smtpConfig.password) || ''}" placeholder="16자리 앱 비밀번호" class="border rounded px-2 py-1.5 bg-white w-full font-mono">
+                        <button type="button" onclick="const el=document.getElementById('smtpPass'); const show=el.type==='password'; el.type=show?'text':'password'; this.innerText=show?'숨김':'보기';" class="px-2 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold shrink-0">보기</button>
+                      </div>
+                    </div>
                   </div>
                   <div class="grid grid-cols-2 gap-2">
                     <div><label class="font-bold block mb-0.5">발신자 이메일</label><input id="smtpFromEmail" value="${(db.smtpConfig && db.smtpConfig.fromEmail) || ''}" placeholder="미입력 시 계정과 동일" class="border rounded px-2 py-1.5 bg-white w-full"></div>
@@ -860,14 +866,37 @@
     function readSmtpFormValues() {
       const db = TourStore.getDb();
       const prev = db.smtpConfig || {};
+      let host = document.getElementById('smtpHost').value.trim();
+      let port = parseInt(document.getElementById('smtpPort').value, 10) || 465;
+      const user = document.getElementById('smtpUser').value.trim();
+      let provider = prev.provider || 'daum';
+
+      // 발송 계정 도메인과 SMTP 호스트가 불일치하면 자동 매칭
+      const uLow = user.toLowerCase();
+      if (uLow.endsWith('@gmail.com') && !host.includes('gmail')) {
+        provider = 'gmail'; host = 'smtp.gmail.com'; port = 465;
+      } else if (uLow.endsWith('@naver.com') && !host.includes('naver')) {
+        provider = 'naver'; host = 'smtp.naver.com'; port = 465;
+      } else if ((uLow.endsWith('@daum.net') || uLow.endsWith('@hanmail.net')) && !host.includes('daum')) {
+        provider = 'daum'; host = 'smtp.daum.net'; port = 465;
+      }
+
+      let fromEmail = document.getElementById('smtpFromEmail').value.trim();
+      // 네이버·다음은 발송 계정과 다른 도메인의 발신자 이메일을 차단(554)하므로 자동 일치 보정
+      if ((host.includes('naver') || host.includes('daum') || host.includes('hanmail')) && user.includes('@') && fromEmail.includes('@')) {
+        if (user.split('@')[1].toLowerCase() !== fromEmail.split('@')[1].toLowerCase()) {
+          fromEmail = user;
+        }
+      }
+
       return {
         apiBaseUrl: (document.getElementById('smtpApiUrl').value.trim() || 'http://localhost:3005').replace(/\/+$/, ''),
-        provider: prev.provider || 'naver',
-        host: document.getElementById('smtpHost').value.trim(),
-        port: parseInt(document.getElementById('smtpPort').value, 10) || 465,
-        user: document.getElementById('smtpUser').value.trim(),
+        provider,
+        host,
+        port,
+        user,
         password: document.getElementById('smtpPass').value.trim(),
-        fromEmail: document.getElementById('smtpFromEmail').value.trim(),
+        fromEmail,
         fromName: document.getElementById('smtpFromName').value.trim() || 'K-Royal Tour'
       };
     }
