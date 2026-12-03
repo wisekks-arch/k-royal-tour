@@ -2480,34 +2480,44 @@
         const sentMsg = getMemberText('msgTempPwSent', currentLocale).replace('{email}', res.email);
         const db = TourStore.getDb();
         const cfg = db.emailjsConfig || {};
+        const serviceId = cfg.serviceId || 'service_pfu614s';
+        const templateId = cfg.templateId || 'template_9f4s4yj';
+        const publicKey = cfg.publicKey || 'Rv3IG6kBZ9wVhX90D';
+        const templateParams = {
+          to_email: res.email,
+          to_name: res.name,
+          temp_password: res.tempPassword
+        };
 
-        if (window.emailjs && cfg.serviceId && cfg.templateId && cfg.publicKey) {
-          const submitBtn = document.getElementById('btnAuthSubmit');
-          submitBtn.disabled = true;
-          emailjs.send(cfg.serviceId, cfg.templateId, {
-            to_email: res.email,
-            to_name: res.name,
-            temp_password: res.tempPassword
-          }, { publicKey: cfg.publicKey })
-            .then(() => {
-              showAuthSuccess(`<div>📧 ${sentMsg}</div>`);
-              showToast(sentMsg);
-            })
-            .catch((err) => {
-              showAuthError(`⚠️ EmailJS 발송 오류: ${(err && err.text) || err.message || 'Unknown error'}`);
-            })
-            .finally(() => {
-              submitBtn.disabled = false;
+        const submitBtn = document.getElementById('btnAuthSubmit');
+        submitBtn.disabled = true;
+
+        const sendPromise = window.emailjs
+          ? emailjs.send(serviceId, templateId, templateParams, { publicKey })
+          : fetch('https://api.emailjs.com/api/v1.0/email/send', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                service_id: serviceId,
+                template_id: templateId,
+                user_id: publicKey,
+                template_params: templateParams
+              })
+            }).then(r => {
+              if (!r.ok) return r.text().then(t => { throw new Error(t || `HTTP ${r.status}`); });
             });
-        } else {
-          showAuthSuccess(`
-            <div>📧 ${sentMsg}</div>
-            <div class="mt-2 px-2.5 py-1.5 rounded bg-white border border-teal-300 font-mono text-xs text-slate-900 select-all">
-              TEMP PW: <strong>${res.tempPassword}</strong>
-            </div>
-          `);
-          showToast(sentMsg);
-        }
+
+        sendPromise
+          .then(() => {
+            showAuthSuccess(`<div>📧 ${sentMsg}</div>`);
+            showToast(sentMsg);
+          })
+          .catch((err) => {
+            showAuthError(`⚠️ 이메일 발송 실패: ${(err && err.text) || err.message || 'Unknown error'}`);
+          })
+          .finally(() => {
+            submitBtn.disabled = false;
+          });
         return;
       }
 
