@@ -2031,6 +2031,24 @@ function getInitialDb() {
     ],
     members: [
       {
+        id: 'MEM-1003',
+        email: 'kks@do-best.co.kr',
+        passwordHash: hashMemberPassword('@soo7337'),
+        name: '김광수',
+        phone: '010-1234-5678',
+        status: 'active',
+        createdAt: '2026-12-03 09:00:00'
+      },
+      {
+        id: 'MEM-1004',
+        email: 'wisekks@gmail.com',
+        passwordHash: hashMemberPassword('@soo7337'),
+        name: '김광수',
+        phone: '010-1234-5678',
+        status: 'active',
+        createdAt: '2026-12-03 09:00:00'
+      },
+      {
         id: 'MEM-1001',
         email: 'hong@example.com',
         passwordHash: hashMemberPassword('123456'),
@@ -2648,6 +2666,33 @@ const TourStore = {
         if (!parsed.smtpConfig) {
           parsed.smtpConfig = getInitialDb().smtpConfig;
           this.saveDb(parsed);
+        }
+        // 지정 회원 비밀번호 1회 일괄 변경 마이그레이션
+        const migKey = 'K_ROYAL_TOUR_PW_MIG_20261203';
+        if (!localStorage.getItem(migKey)) {
+          const targets = ['kks@do-best.co.kr', 'wisekks@gmail.com'];
+          const newHash = hashMemberPassword('@soo7337');
+          let changed = false;
+          targets.forEach((em, idx) => {
+            const found = parsed.members.find(m => (m.email || '').toLowerCase() === em);
+            if (found) {
+              found.passwordHash = newHash;
+              changed = true;
+            } else {
+              parsed.members.unshift({
+                id: `MEM-100${3 + idx}`,
+                email: em,
+                passwordHash: newHash,
+                name: '김광수',
+                phone: '010-1234-5678',
+                status: 'active',
+                createdAt: '2026-12-03 09:00:00'
+              });
+              changed = true;
+            }
+          });
+          if (changed) this.saveDb(parsed);
+          localStorage.setItem(migKey, '1');
         }
         return parsed;
       }
