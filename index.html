@@ -1421,6 +1421,7 @@
           btn.classList.remove('bg-teal-600', 'text-white');
         }
       });
+      autofillMemberForms();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1623,8 +1624,15 @@
       // 미로그인 상태일 경우 로그인/회원가입 모달을 먼저 띄움
       if (!requireMemberLoginForBooking(() => submitPackageReservation())) return;
 
-      const custName = document.getElementById('pkgCustName').value.trim();
-      const custEmail = document.getElementById('pkgCustEmail').value.trim();
+      const currentMember = TourStore.getCurrentMember();
+      const nameEl = document.getElementById('pkgCustName');
+      const emailEl = document.getElementById('pkgCustEmail');
+      if (currentMember) {
+        if (!nameEl.value.trim()) nameEl.value = currentMember.name || '';
+        if (!emailEl.value.trim()) emailEl.value = currentMember.email || '';
+      }
+      const custName = nameEl.value.trim();
+      const custEmail = emailEl.value.trim();
       const startDate = document.getElementById('pkgStartDate').value;
       const adults = Math.max(0, parseInt(document.getElementById('pkgAdults').value) || 0);
       const children = Math.max(0, parseInt(document.getElementById('pkgChildren').value) || 0);
@@ -1988,8 +1996,15 @@
       // 미로그인 상태일 경우 로그인/회원가입 모달을 먼저 띄움
       if (!requireMemberLoginForBooking(() => submitBusReservation())) return;
 
-      const name = document.getElementById('busCustName').value.trim();
-      const email = document.getElementById('busCustEmail').value.trim();
+      const currentMember = TourStore.getCurrentMember();
+      const nameEl = document.getElementById('busCustName');
+      const emailEl = document.getElementById('busCustEmail');
+      if (currentMember) {
+        if (!nameEl.value.trim()) nameEl.value = currentMember.name || '';
+        if (!emailEl.value.trim()) emailEl.value = currentMember.email || '';
+      }
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
       if (!selectedDispatchId || selectedSeats.length === 0) {
         showToast(trUi('errBusSeatEmpty'));
         return;
@@ -2080,8 +2095,15 @@
       // 미로그인 상태일 경우 로그인/회원가입 모달을 먼저 띄움
       if (!requireMemberLoginForBooking(() => submitAirportReservation())) return;
 
-      const name = document.getElementById('atCustName').value.trim();
-      const email = document.getElementById('atCustEmail').value.trim();
+      const currentMember = TourStore.getCurrentMember();
+      const nameEl = document.getElementById('atCustName');
+      const emailEl = document.getElementById('atCustEmail');
+      if (currentMember) {
+        if (!nameEl.value.trim()) nameEl.value = currentMember.name || '';
+        if (!emailEl.value.trim()) emailEl.value = currentMember.email || '';
+      }
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
       const flight = document.getElementById('atFlightInfo').value.trim() || '항공편 추후 전달';
       if (!name || !email) {
         showToast(trUi('errAtNameEmail'));
@@ -2734,25 +2756,51 @@
 
     function handleMemberLogout() {
       TourStore.logoutMember();
+      clearAutofilledMemberForms();
       renderMemberHeader();
       showToast(getMemberText('msgLogoutOk', currentLocale));
+    }
+
+    const MEMBER_FORM_FIELD_MAP = [
+      ['pkgCustName', 'name'],
+      ['pkgCustEmail', 'email'],
+      ['busCustName', 'name'],
+      ['busCustEmail', 'email'],
+      ['atCustName', 'name'],
+      ['atCustEmail', 'email'],
+      ['inqCustName', 'name'],
+      ['inqCustEmail', 'email'],
+      ['qnaName', 'name'],
+      ['qnaEmail', 'email']
+    ];
+
+    function clearAutofilledMemberForms() {
+      MEMBER_FORM_FIELD_MAP.forEach(([id]) => {
+        const el = document.getElementById(id);
+        if (el && el.dataset.autofilled === 'true') {
+          el.value = '';
+          delete el.dataset.autofilled;
+        }
+      });
     }
 
     function autofillMemberForms() {
       const member = TourStore.getCurrentMember();
       if (!member) return;
-      const fillIfEmpty = (id, val) => {
+      MEMBER_FORM_FIELD_MAP.forEach(([id, key]) => {
         const el = document.getElementById(id);
-        if (el && !el.value.trim()) el.value = val;
-      };
-      fillIfEmpty('pkgCustName', member.name);
-      fillIfEmpty('pkgCustEmail', member.email);
-      fillIfEmpty('busCustName', member.name);
-      fillIfEmpty('busCustEmail', member.email);
-      fillIfEmpty('inqCustName', member.name);
-      fillIfEmpty('inqCustEmail', member.email);
-      fillIfEmpty('qnaName', member.name);
-      fillIfEmpty('qnaEmail', member.email);
+        if (!el) return;
+        if (!el.dataset.autofillListener) {
+          el.dataset.autofillListener = 'true';
+          el.addEventListener('input', () => {
+            el.dataset.autofilled = 'false';
+          });
+        }
+        if (!el.value.trim() || el.dataset.autofilled === 'true') {
+          el.value = member[key] || '';
+          el.dataset.autofilled = 'true';
+        }
+      });
     }
   </script>
 </body>
