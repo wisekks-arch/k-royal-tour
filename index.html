@@ -184,6 +184,7 @@
   </style>
 </head>
 
+<body class="min-h-screen flex flex-col">
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- 1. 한국 전통 창호문살 오프닝 인트로 -->
@@ -252,19 +253,27 @@
   <!-- 2. 상단 글로벌 헤더 & 7대 메뉴 & 동적 다국어 스위처 -->
   <header class="sticky top-0 z-40 bg-[#0f2544] text-white shadow-lg border-b-2 border-[#d4af37]/60">
     <div class="max-w-7xl mx-auto px-4">
+      <!-- 1단: 브랜드 로고 & 우측 언어 선택기 / 관리자 바로가기 (언어 길이와 무관하게 항상 고정 표시) -->
+      <div class="flex items-center justify-between min-h-[3.5rem] py-1.5 gap-2">
       <!-- 1단: 브랜드 로고 & 우측 언어 선택기 / 관리자 바로가기 (모바일에서도 가로 넘침 없이 반응형 배치) -->
       <div class="flex flex-wrap items-center justify-between min-h-[3.5rem] py-2 gap-2">
         <!-- 브랜드 로고 -->
+        <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="navigateMenu('attractions')">
         <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="navigateMenu('attractions')">
           <div
+            class="w-9 h-9 rounded-lg bg-gradient-to-br from-teal-500 to-amber-400 flex items-center justify-center font-black text-slate-900 shadow">
             class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-teal-500 to-amber-400 flex items-center justify-center font-black text-slate-900 shadow">
             K</div>
           <div>
+            <div id="uiBrandName" class="font-black text-base tracking-tight leading-none">K-Royal Tour</div>
+            <div id="uiBrandSub" class="text-[10px] text-amber-300 mt-0.5">Korea Premium Inbound</div>
             <div id="uiBrandName" class="font-black text-sm sm:text-base tracking-tight leading-none">K-Royal Tour</div>
             <div id="uiBrandSub" class="text-[9px] sm:text-[10px] text-amber-300 mt-0.5">Korea Premium Inbound</div>
           </div>
         </div>
 
+        <!-- 우측 언어 스위처 & 관리자/모바일 바로가기 -->
+        <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
         <!-- 우측 언어 스위처 & 회원/관리자 바로가기 -->
         <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
           <button onclick="replayIntro()" id="btnReplayIntro"
@@ -272,9 +281,12 @@
             🏮 인트로 다시보기
           </button>
           <select id="langSwitcher" onchange="changeLocale(this.value)"
+            class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1.5 rounded-md border border-amber-400/70 cursor-pointer shrink-0"></select>
+          <div id="memberHeaderArea" class="flex items-center gap-1.5 shrink-0"></div>
             class="bg-slate-800 text-white text-[11px] sm:text-xs font-bold px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md border border-amber-400/70 cursor-pointer max-w-[115px] sm:max-w-none"></select>
           <div id="memberHeaderArea" class="flex items-center gap-1 sm:gap-1.5"></div>
           <a href="admin.html" id="linkAdmin"
+            class="px-2.5 py-1.5 rounded-md bg-teal-600 hover:bg-teal-500 text-[11px] font-bold whitespace-nowrap">Admin</a>
             class="hidden px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md bg-teal-600 hover:bg-teal-500 text-[11px] font-bold whitespace-nowrap">Admin</a>
           <a href="m-expense.html" id="linkMobileExp"
             class="hidden md:inline-flex px-2.5 py-1.5 rounded-md bg-orange-500 hover:bg-orange-400 text-[11px] font-bold whitespace-nowrap">/m/expense</a>
@@ -557,7 +569,7 @@
               </div>
               <div>
                 <label data-i18n="startDateLabel" class="font-bold block mb-1">여행 시작일</label>
-                <input type="date" id="pkgStartDate" class="w-full border rounded-lg px-2.5 py-2">
+                <input type="date" id="pkgStartDate" min="2027-01-01" max="2027-06-30" class="w-full border rounded-lg px-2.5 py-2">
               </div>
               <div>
                 <label data-i18n="totalPaxLabel" class="font-bold block mb-1">총 인원 수 (자동 합산)</label>
@@ -617,6 +629,14 @@
             <div class="border-t border-white/20 pt-3 mb-4">
               <div data-i18n="quoteTotalLabel" class="text-xs text-slate-300">총 예상 결제 금액</div>
               <div id="pkgTotalPrice" class="text-2xl font-black text-amber-300 mt-0.5">₩0</div>
+            </div>
+            <!-- 미로그인 시 안내 배너 -->
+            <div id="authNoticePkg" class="hidden mb-3 rounded-xl bg-amber-400/15 border border-amber-300/40 p-2.5 text-[11px] text-amber-100">
+              <div class="font-bold mb-1.5">🔒 로그인 후 예약이 가능합니다.</div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="openAuthModal('login')" class="flex-1 py-1 rounded-md bg-white/15 hover:bg-white/25 font-bold text-white transition">로그인</button>
+                <button type="button" onclick="openAuthModal('signup')" class="flex-1 py-1 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-900 font-black transition">회원가입</button>
+              </div>
             </div>
             <button onclick="submitPackageReservation()" id="btnConfirmPkg"
               class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-black text-sm shadow-lg transition">
@@ -689,7 +709,7 @@
               </div>
               <div>
                 <label data-i18n="busDateLabel" class="font-bold block mb-1">탑승 날짜</label>
-                <input type="date" id="busDateInput" onchange="renderBusDispatches()"
+                <input type="date" id="busDateInput" min="2027-01-01" max="2027-06-30" onchange="renderBusDispatches()"
                   class="w-full border rounded-lg px-2.5 py-2 font-bold">
               </div>
             </div>
@@ -729,6 +749,14 @@
               <div class="bg-white/95 rounded-lg p-1.5">
                 <label data-i18n="femaleShort" class="font-bold text-rose-700 block text-[10px]">여성</label>
                 <input type="number" id="busFemale" value="0" min="0" max="40" class="w-full font-bold outline-none">
+              </div>
+            </div>
+            <!-- 미로그인 시 안내 배너 -->
+            <div id="authNoticeBus" class="hidden mb-2.5 rounded-xl bg-amber-400/15 border border-amber-300/40 p-2.5 text-[11px] text-amber-100">
+              <div class="font-bold mb-1.5">🔒 로그인 후 리무진 좌석 예매가 가능합니다.</div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="openAuthModal('login')" class="flex-1 py-1 rounded-md bg-white/15 hover:bg-white/25 font-bold text-white transition">로그인</button>
+                <button type="button" onclick="openAuthModal('signup')" class="flex-1 py-1 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-900 font-black transition">회원가입</button>
               </div>
             </div>
             <button data-i18n="busSubmitBtn" onclick="submitBusReservation()"
@@ -843,7 +871,7 @@
           </div>
           <div>
             <label data-i18n="airFlightLabel" class="font-bold block mb-1">도착 항공편명 & 날짜</label>
-            <input type="text" id="atFlightInfo" placeholder="예: KE082 / 2026-12-24 14:30"
+            <input type="text" id="atFlightInfo" placeholder="예: KE082 / 2027-01-15 14:30"
               class="w-full border rounded-lg px-2.5 py-2">
           </div>
           <div>
@@ -985,6 +1013,7 @@
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-2">
       <div data-i18n="footerDesc">© 2026 K-Royal Inbound Tour. All rights reserved. | 멀티 공항(ICN/PUS) 인바운드 전문</div>
       <div class="flex gap-4">
+        <a data-i18n="footerAdmin" href="admin.html" class="text-amber-300 hover:underline">PC 통합 관리자 (/admin)</a>
         <a id="footerAdminLink" data-i18n="footerAdmin" href="admin.html" class="hidden text-amber-300 hover:underline">PC 통합 관리자 (/admin)</a>
         <a data-i18n="footerMobile" href="m-expense.html" class="text-teal-300 hover:underline">현장 진행자 모바일 비용등록
           (/m/expense)</a>
@@ -1008,7 +1037,42 @@
     let currentSeatFilter = 'all';
     let currentAirportTab = 'ICN';
 
+    const BOOKING_MIN_DATE = '2027-01-01';
+    const BOOKING_MAX_DATE = '2027-06-30';
+
+    function isBookingDateInRange(dateStr) {
+      return Boolean(dateStr) && dateStr >= BOOKING_MIN_DATE && dateStr <= BOOKING_MAX_DATE;
+    }
+
+    function clampBookingDate(dateStr) {
+      if (!dateStr || dateStr < BOOKING_MIN_DATE) return BOOKING_MIN_DATE;
+      if (dateStr > BOOKING_MAX_DATE) return BOOKING_MAX_DATE;
+      return dateStr;
+    }
+
     const UI_I18N_9 = {
+      errBookingDateRange: {
+        ko: '⚠️ 예약 가능 날짜는 2027년 1월 1일 ~ 2027년 6월 30일입니다.',
+        en: '⚠️ Reservations are available from January 1 to June 30, 2027.',
+        vi: '⚠️ Thời gian đặt chỗ khả dụng từ 01/01/2027 đến 30/06/2027.',
+        ja: '⚠️ ご予約可能期間は2027年1月1日〜2027年6月30日です。',
+        zh: '⚠️ 可预订日期为 2027年1月1日 至 2027年6月30日。',
+        th: '⚠️ สามารถจองได้ตั้งแต่วันที่ 1 มกราคม ถึง 30 มิถุนายน 2027',
+        mn: '⚠️ Захиалга өгөх боломжтой хугацаа: 2027 оны 1-р сарын 1 ~ 6-р сарын 30.',
+        ru: '⚠️ Бронирование доступно с 1 января по 30 июня 2027 года.',
+        tl: '⚠️ Ang pag-book ay bukas mula Enero 1 hanggang Hunyo 30, 2027.'
+      },
+      errLoginRequired: {
+        ko: '🔒 예약을 진행하려면 먼저 로그인 또는 회원가입을 해주세요.',
+        en: '🔒 Please log in or sign up to proceed with your reservation.',
+        vi: '🔒 Vui lòng đăng nhập hoặc đăng ký để tiếp tục đặt chỗ.',
+        ja: '🔒 ご予約を進めるには、先にログインまたは会員登録をお願いいたします。',
+        zh: '🔒 请先登录或注册后再继续预订。',
+        th: '🔒 กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนดำเนินการจอง',
+        mn: '🔒 Захиалгаа үргэлжлүүлэхийн тулд эхлээд нэвтрэх эсвэл бүртгүүлнэ үү.',
+        ru: '🔒 Пожалуйста, войдите или зарегистрируйтесь, чтобы продолжить бронирование.',
+        tl: '🔒 Mangyaring mag-login o mag-sign up muna upang makapagpatuloy sa pag-book.'
+      },
       errPkgNameEmail: {
         ko: '⚠️ 대표 예약자 성명과 이메일을 입력해 주세요.',
         en: '⚠️ Please enter the lead traveler name and email.',
@@ -1440,9 +1504,10 @@
         return `<option value="${c.id}">${cName} (${formatCurrency(c.pricePerDayKrw, currentLocale)}/일)</option>`;
       }).join('');
 
-      if (!document.getElementById('pkgStartDate').value) {
+      const pkgDateInp = document.getElementById('pkgStartDate');
+      if (!pkgDateInp.value || !isBookingDateInRange(pkgDateInp.value)) {
         const d = new Date(Date.now() + 2 * 86400000);
-        document.getElementById('pkgStartDate').value = d.toISOString().split('T')[0];
+        pkgDateInp.value = clampBookingDate(d.toISOString().split('T')[0]);
       }
 
       selectPkgDuration(selectedPkgDur);
@@ -1566,6 +1631,9 @@
     }
 
     function submitPackageReservation() {
+      // 미로그인 상태일 경우 로그인/회원가입 모달을 먼저 띄움
+      if (!requireMemberLoginForBooking(() => submitPackageReservation())) return;
+
       const custName = document.getElementById('pkgCustName').value.trim();
       const custEmail = document.getElementById('pkgCustEmail').value.trim();
       const startDate = document.getElementById('pkgStartDate').value;
@@ -1587,6 +1655,10 @@
       }
 
       const db = TourStore.getDb();
+      if (!isBookingDateInRange(startDate)) {
+        showToast(trUi('errBookingDateRange'));
+        return;
+      }
       if (db.closedDates.includes(startDate)) {
         showToast(trUi('errClosedDate'));
         return;
@@ -1628,11 +1700,56 @@
     }
 
     /* 5. [메뉴 3] 리무진버스 항공사 스타일 평면도 좌석 선택 */
+    const BUS_DEFAULT_TEMPLATES = {
+      '서울 ➔ 부산': [
+        { busId: 'bus_1', time: '08:30', pickupSpot: '명동 롯데호텔 정문', priceKrw: 68000, blockedSeats: ['1C'] },
+        { busId: 'bus_2', time: '10:00', pickupSpot: '서울역 15번 출구', priceKrw: 89000, blockedSeats: [] }
+      ],
+      '부산 ➔ 서울': [
+        { busId: 'bus_3', time: '09:00', pickupSpot: '부산역 광장 투어버스 승강장', priceKrw: 68000, blockedSeats: ['1C'] }
+      ],
+      '서울 ➔ 광주': [
+        { busId: 'bus_4', time: '09:30', pickupSpot: '광화문 동화면세점 앞', priceKrw: 65000, blockedSeats: [] }
+      ],
+      '서울 ➔ 안동': [
+        { busId: 'bus_5', time: '08:00', pickupSpot: '명동 롯데호텔 정문', priceKrw: 55000, blockedSeats: [] }
+      ],
+      '서울 ➔ 여수': [
+        { busId: 'bus_6', time: '07:30', pickupSpot: '서울역 15번 출구', priceKrw: 62000, blockedSeats: [] }
+      ]
+    };
+
+    function ensureBusDispatchesForDate(db, route, dateStr) {
+      if (!isBookingDateInRange(dateStr) || db.closedDates.includes(dateStr)) return;
+      const exists = db.busDispatches.some(d => d.route === route && d.date === dateStr);
+      if (exists) return;
+      const templates = BUS_DEFAULT_TEMPLATES[route] || [];
+      if (templates.length === 0) return;
+      templates.forEach((tpl, idx) => {
+        db.busDispatches.push({
+          id: `disp_${dateStr.replace(/-/g, '')}_${route.replace(/\s+/g, '')}_${idx + 1}`,
+          busId: tpl.busId,
+          route,
+          date: dateStr,
+          time: tpl.time,
+          pickupSpot: tpl.pickupSpot,
+          priceKrw: tpl.priceKrw,
+          status: 'Open',
+          bookedSeats: [],
+          blockedSeats: [...tpl.blockedSeats]
+        });
+      });
+      TourStore.saveDb(db);
+    }
+
     function initBusDateDefault() {
       const db = TourStore.getDb();
       const inp = document.getElementById('busDateInput');
-      if (!inp.value && db.busDispatches.length > 0) {
-        inp.value = db.busDispatches[0].date;
+      if (!inp.value) {
+        const candidate = db.busDispatches.length > 0 ? db.busDispatches[0].date : BOOKING_MIN_DATE;
+        inp.value = clampBookingDate(candidate);
+      } else if (!isBookingDateInRange(inp.value)) {
+        inp.value = clampBookingDate(inp.value);
       }
     }
 
@@ -1641,7 +1758,10 @@
       const db = TourStore.getDb();
       const route = document.getElementById('busRouteSelect').value;
       const date = document.getElementById('busDateInput').value;
-      const matched = db.busDispatches.filter(d => d.route === route && d.date === date);
+      ensureBusDispatchesForDate(db, route, date);
+      const matched = isBookingDateInRange(date) && !db.closedDates.includes(date)
+        ? db.busDispatches.filter(d => d.route === route && d.date === date)
+        : [];
       const badge = document.getElementById('busDateAvailabilityBadge');
       const listEl = document.getElementById('busDispatchList');
 
@@ -1716,6 +1836,14 @@
       const container = document.getElementById('busCabinMapContainer');
       const db = TourStore.getDb();
       const disp = db.busDispatches.find(d => d.id === selectedDispatchId);
+      if (!disp || !isBookingDateInRange(disp.date)) {
+        showToast(trUi('errBookingDateRange'));
+        return;
+      }
+      if (db.closedDates.includes(disp.date)) {
+        showToast(trUi('errClosedDate'));
+        return;
+      }
       if (!disp) {
         container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">${trUi('busMapEmptyHint')}</div>`;
         return;
@@ -1809,6 +1937,14 @@
     function autoAssignAdjacentSeats() {
       const db = TourStore.getDb();
       const disp = db.busDispatches.find(d => d.id === selectedDispatchId);
+      if (!disp || !isBookingDateInRange(disp.date)) {
+        showToast(trUi('errBookingDateRange'));
+        return;
+      }
+      if (db.closedDates.includes(disp.date)) {
+        showToast(trUi('errClosedDate'));
+        return;
+      }
       if (!disp) return;
       for (let r = 1; r <= 9; r++) {
         const a = `${r}A`, b = `${r}B`;
@@ -1825,6 +1961,14 @@
     function updateBusSummary() {
       const db = TourStore.getDb();
       const disp = db.busDispatches.find(d => d.id === selectedDispatchId);
+      if (!disp || !isBookingDateInRange(disp.date)) {
+        showToast(trUi('errBookingDateRange'));
+        return;
+      }
+      if (db.closedDates.includes(disp.date)) {
+        showToast(trUi('errClosedDate'));
+        return;
+      }
       const sumEl = document.getElementById('selectedBusSummary');
       const pkgInfo = document.getElementById('pkgLimousineSelectedInfo');
       if (!disp || selectedSeats.length === 0) {
@@ -1852,6 +1996,9 @@
     }
 
     function submitBusReservation() {
+      // 미로그인 상태일 경우 로그인/회원가입 모달을 먼저 띄움
+      if (!requireMemberLoginForBooking(() => submitBusReservation())) return;
+
       const name = document.getElementById('busCustName').value.trim();
       const email = document.getElementById('busCustEmail').value.trim();
       if (!selectedDispatchId || selectedSeats.length === 0) {
@@ -1877,6 +2024,14 @@
 
       const db = TourStore.getDb();
       const disp = db.busDispatches.find(d => d.id === selectedDispatchId);
+      if (!disp || !isBookingDateInRange(disp.date)) {
+        showToast(trUi('errBookingDateRange'));
+        return;
+      }
+      if (db.closedDates.includes(disp.date)) {
+        showToast(trUi('errClosedDate'));
+        return;
+      }
       disp.bookedSeats.push(...selectedSeats);
       const total = disp.priceKrw * selectedSeats.length;
       const resId = `BUS-${Date.now().toString().slice(-6)}`;
@@ -1933,6 +2088,9 @@
     }
 
     function submitAirportReservation() {
+      // 미로그인 상태일 경우 로그인/회원가입 모달을 먼저 띄움
+      if (!requireMemberLoginForBooking(() => submitAirportReservation())) return;
+
       const name = document.getElementById('atCustName').value.trim();
       const email = document.getElementById('atCustEmail').value.trim();
       const flight = document.getElementById('atFlightInfo').value.trim() || '항공편 추후 전달';
@@ -2381,6 +2539,27 @@
           </button>
         `;
       }
+
+      // 예약 화면의 미로그인 안내 배너 표시 여부 동기화
+      const pkgNotice = document.getElementById('authNoticePkg');
+      const busNotice = document.getElementById('authNoticeBus');
+      if (pkgNotice) pkgNotice.classList.toggle('hidden', !!member);
+      if (busNotice) busNotice.classList.toggle('hidden', !!member);
+    }
+
+    // 로그인 완료 후 자동 재실행할 예약 콜백 저장 변수
+    let pendingBookingAction = null;
+
+    // 예약 진행 전 회원 로그인 여부 검사 (미로그인 시 로그인 모달 유도)
+    function requireMemberLoginForBooking(onSuccessCallback) {
+      const member = TourStore.getCurrentMember();
+      if (member) return true;
+      pendingBookingAction = typeof onSuccessCallback === 'function' ? onSuccessCallback : null;
+      const msg = trUi('errLoginRequired');
+      showToast(msg);
+      openAuthModal('login');
+      showAuthError(msg);
+      return false;
     }
 
     function openAuthModal(mode = 'signup') {
@@ -2393,7 +2572,8 @@
       modal.classList.remove('hidden');
     }
 
-    function closeAuthModal() {
+    function closeAuthModal(clearPending = true) {
+      if (clearPending) pendingBookingAction = null;
       document.getElementById('authModal').classList.add('hidden');
     }
 
@@ -2538,18 +2718,28 @@
         if (!res.ok) return showAuthError(getMemberText(res.errorCode, currentLocale));
 
         TourStore.dispatchAdminNotification('신규 회원가입', name, `이메일(ID): ${res.member.email} / 연락처: ${phone}`);
-        closeAuthModal();
+        closeAuthModal(false);
         renderMemberHeader();
         autofillMemberForms();
         showToast(getMemberText('msgSignupOk', currentLocale));
+        if (typeof pendingBookingAction === 'function') {
+          const nextAction = pendingBookingAction;
+          pendingBookingAction = null;
+          nextAction();
+        }
       } else {
         const res = TourStore.loginMember({ email, password });
         if (!res.ok) return showAuthError(getMemberText(res.errorCode, currentLocale));
 
-        closeAuthModal();
+        closeAuthModal(false);
         renderMemberHeader();
         autofillMemberForms();
         showToast(`${res.member.name} — ${getMemberText('msgLoginOk', currentLocale)}`);
+        if (typeof pendingBookingAction === 'function') {
+          const nextAction = pendingBookingAction;
+          pendingBookingAction = null;
+          nextAction();
+        }
       }
     }
 
